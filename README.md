@@ -59,14 +59,24 @@ ZENTAO_BASE_URL=https://zentao.example.com/pro ZENTAO_ACCOUNT=xxx ZENTAO_PASSWOR
 
 ## 接入 MCP 客户端
 
-以 Claude Desktop / Cline / opencode 为例，命令为 `node <项目路径>/src/index.js`。
+三种方式任选其一：
 
+**方式 A：npm 全局安装（推荐）**
+```powershell
+npm install -g zentao-pro9-mcp
+```
+MCP 客户端命令直接填 `zentao-mcp`（也可用 `npx -y -p zentao-pro9-mcp zentao-mcp`）。
+
+**方式 B：源码目录**
+命令填 `node <项目路径>/src/index.js`，`<项目路径>` 换成你克隆/放置的目录。
+
+**方式 C：Claude Desktop / Cline 配置示例**
 ```json
 {
   "mcpServers": {
     "zentao": {
-      "command": "node",
-      "args": ["C:/code/code/ai/zentao_9.0.3_mcp/src/index.js"],
+      "command": "npx",
+      "args": ["-y", "-p", "zentao-pro9-mcp", "zentao-mcp"],
       "env": {
         "ZENTAO_BASE_URL": "https://zentao.example.com/pro",
         "ZENTAO_ACCOUNT": "你的禅道账号",
@@ -77,16 +87,31 @@ ZENTAO_BASE_URL=https://zentao.example.com/pro ZENTAO_ACCOUNT=xxx ZENTAO_PASSWOR
 }
 ```
 
-### opencode（已在本项目生成 `opencode.jsonc`）
+### opencode
 
-`mcp.servers.zentao` 已配置好，密码用 `{env:ZENTAO_PASSWORD}` 从环境变量读取，避免明文写进配置：
+推荐用 CLI 添加（加 `--global` 则所有项目可用）：
 
-1. 设置密码环境变量（二选一）：
-   - 当前会话：`$env:ZENTAO_PASSWORD = '你的密码'`（需在该会话里启动 opencode）
-   - 永久生效：`setx ZENTAO_PASSWORD "你的密码"`
-   - 或者直接把密码填进 `opencode.jsonc` 的 `ZENTAO_PASSWORD` 处（最简单，但明文落盘）
-2. 在**本目录**启动 opencode，配置会自动加载。若工具没出现，运行 `/mcps` 查看连接状态，或 `/reload` 强制重载。
-3. 工具名形如 `zentao_zentao_get_bug`（opencode 会加服务器名前缀）。
+```powershell
+opencode mcp add zentao --global --env ZENTAO_BASE_URL=https://zentao.example.com/pro --env ZENTAO_ACCOUNT=账号 --env ZENTAO_PASSWORD=密码 -- zentao-mcp
+```
+
+或编辑 `opencode.jsonc`：
+
+```jsonc
+{
+  "mcp": { "servers": { "zentao": {
+    "type": "local",
+    "command": ["npx", "-y", "-p", "zentao-pro9-mcp", "zentao-mcp"],
+    "environment": {
+      "ZENTAO_BASE_URL": "https://zentao.example.com/pro",
+      "ZENTAO_ACCOUNT": "你的禅道账号",
+      "ZENTAO_PASSWORD": "你的禅道密码"
+    }
+  } } }
+}
+```
+
+保存后自动加载；若工具未出现，运行 `/mcps` 查看连接状态，或 `/reload` 强制重载。
 
 ## 工具清单（26 个）
 
