@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>蓝晒图鉴 · Cyanotype Atlas — zentao-pro9-mcp</title>
-<meta name="description" content="蓝晒接触印相风格官网：深蓝图版上的纸白标本。保留 zentao-pro9-mcp 的 Copy prompt、工具清单与 FAQ。">
+<title>zentao-pro9-mcp · 蓝晒图鉴风格官网</title>
+<meta name="description" content="把私有部署的老版本禅道（ZenTao Pro 9.x）接入 Agent/AI 客户端的 MCP 服务器。26 个工具，读写全通。蓝晒接触印相风格。">
 <style>
 :root{
   --atlas-blue:#083e78; --atlas-paper:#f3f1de; --atlas-ink:#082b55; --atlas-wash:#a5d2e1; --atlas-veil:#d6e9e8;
@@ -17,35 +17,28 @@ a{color:var(--atlas-blue);text-decoration:underline;text-underline-offset:4px}
 a:hover{color:var(--atlas-ink)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
-/* 顶部导航（纸面） */
+/* 顶部导航 */
 .nav{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--atlas-blue);flex-wrap:wrap}
 .nav-mark{font:400 14px/1.5 var(--font-mono);letter-spacing:.1em}
 .nav-right{font:400 14px/1.5 var(--font-mono)}
 
-/* 图版区 */
-.plate{background:var(--atlas-blue);color:var(--atlas-paper);padding:48px 0 40px;margin:24px 0 0}
-.plate-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:58% 1fr;gap:48px;align-items:start}
-@media(max-width:900px){.plate-inner{grid-template-columns:1fr}}
-@media(max-width:900px){.plate-inner .plate-fig{order:1}.plate-inner .plate-label{order:2}}
-.plate-fig{position:relative}
-.plate-fig canvas{width:100%;display:block;border:1px solid rgba(166,210,225,.35)}
-.fig-note{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-wash);margin-top:10px}
-.plate-label{color:var(--atlas-paper)}
-.plate-no{font:400 14px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-wash);display:flex;justify-content:space-between;margin-bottom:24px}
-.binomial{font:italic 400 64px/1 var(--font-serif);letter-spacing:-.02em;margin-bottom:8px;word-break:break-word}
-@media(max-width:900px){.binomial{font-size:36px}}
-.authority{font:400 18px/1.6 var(--font-serif);color:var(--atlas-wash);margin-bottom:4px}
-.family{font:400 18px/1.6 var(--font-serif);color:var(--atlas-wash);margin-bottom:20px}
-.observation{font:400 18px/1.6 var(--font-serif);color:var(--atlas-paper);border-top:1px solid rgba(166,210,225,.35);border-bottom:1px solid rgba(166,210,225,.35);padding:16px 0;margin-bottom:24px}
-.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* 深蓝图版区（Hero） */
+.hero{position:relative;background:var(--atlas-blue);color:var(--atlas-paper);margin:24px 0 0;padding:72px 0 64px;overflow:hidden}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px}
+.hero canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.5;pointer-events:none}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.badge{border:1px solid var(--atlas-wash);border-radius:0;padding:4px 12px;font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-paper)}
+h1{font:400 64px/1 var(--font-serif);letter-spacing:-.02em;margin-bottom:20px;word-break:break-word}
+@media(max-width:900px){h1{font-size:40px}}
+.hero p{font:400 18px/1.6 var(--font-serif);color:var(--atlas-paper);max-width:640px;margin-bottom:32px}
+.hero-note{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-wash);margin-bottom:16px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
 .btn{border:1px solid;border-radius:0;min-height:44px;padding:0 20px;font:400 14px/1.5 var(--font-mono);cursor:pointer;transition:background-color .15s,color .15s}
 .btn:focus-visible{outline:2px solid var(--atlas-ink);outline-offset:4px}
-.btn-prev{background:var(--atlas-blue);color:var(--atlas-paper);border-color:var(--atlas-wash)}
-.btn-next{background:var(--atlas-paper);color:var(--atlas-ink);border-color:var(--atlas-paper)}
-.btn:hover{background:var(--atlas-veil);color:var(--atlas-ink)}
-.btn:active{background:var(--atlas-wash)}
-.btn-copy{background:transparent;color:var(--atlas-paper);border-color:var(--atlas-wash)}
-.btn-copy:hover{background:var(--atlas-veil);color:var(--atlas-ink)}
+.btn-copy{background:var(--atlas-paper);color:var(--atlas-ink);border-color:var(--atlas-paper)}
+.btn-copy:hover{background:var(--atlas-veil)}
+.btn-ghost{background:transparent;color:var(--atlas-paper);border-color:var(--atlas-wash)}
+.btn-ghost:hover{background:var(--atlas-veil);color:var(--atlas-ink)}
 
 /* 纸面内容 */
 .sec{padding:64px 0;border-bottom:1px solid var(--atlas-blue)}
@@ -53,33 +46,23 @@ a:hover{color:var(--atlas-ink)}
 .sec-title{font:400 36px/1.2 var(--font-serif);margin-bottom:12px}
 .sec-note{font:400 14px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-blue);margin-bottom:32px}
 
-/* 注册表 */
-.register-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--atlas-blue);flex-wrap:wrap}
-.register-row:last-child{border-bottom:none}
-.register-row.current{background:var(--atlas-veil);padding-left:12px}
-.row-name{font:italic 400 28px/1.2 var(--font-serif);cursor:pointer;color:var(--atlas-ink)}
-.row-name:hover{color:var(--atlas-blue)}
-.row-right{display:flex;gap:24px;font:400 16px/1.6 var(--font-serif)}
-.row-fam{color:var(--atlas-blue)}
-.row-no{font:400 14px/1.5 var(--font-mono);color:var(--atlas-ink)}
-.marker{color:var(--atlas-blue);margin-right:8px;font:400 14px/1.5 var(--font-mono)}
+/* 特性卡片 */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.feat{border:1px solid var(--atlas-blue);border-radius:0;padding:20px}
+.feat h3{font:400 28px/1.2 var(--font-serif);margin-bottom:8px}
+.feat p{font:400 16px/1.6 var(--font-serif)}
 
-/* 检索 */
-.lookup{margin-bottom:24px;max-width:420px}
-.lookup label{display:block;font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;margin-bottom:8px}
-.lookup-wrap{display:flex;align-items:center;gap:12px}
-.lookup input{flex:1;border:1px solid var(--atlas-ink);border-radius:0;background:var(--atlas-paper);padding:12px;font:400 16px/1.5 var(--font-serif);color:var(--atlas-ink)}
-.lookup input:focus-visible{outline:2px solid var(--atlas-ink);outline-offset:2px}
-.lookup input::placeholder{color:rgba(8,43,85,.45)}
-.lookup-clear{border:1px solid var(--atlas-ink);background:var(--atlas-paper);color:var(--atlas-ink);padding:12px 16px;font:400 14px/1.5 var(--font-mono);cursor:pointer;border-radius:0}
-.lookup-count{font:400 12px/1.5 var(--font-mono);color:var(--atlas-ink);margin-top:8px}
-.lookup-empty{margin-top:8px;font:400 14px/1.5 var(--font-mono);color:var(--atlas-ink)}
+/* 工具（注册表式行） */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0}
+.tool{padding:12px 0;border-bottom:1px solid var(--atlas-blue);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tool-name{font:400 14px/1.5 var(--font-mono)}
+.tool-desc{font:400 16px/1.6 var(--font-serif);color:var(--atlas-blue)}
 
-/* 工具表 */
+/* 表格 */
 table{width:100%;border-collapse:collapse;font-family:var(--font-serif)}
 th,td{text-align:left;padding:12px;border-bottom:1px solid var(--atlas-blue)}
 th{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-blue)}
-td code{font:400 14px/1.5 var(--font-mono)}
+code{font:400 14px/1.5 var(--font-mono)}
 
 /* FAQ */
 .faqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
@@ -97,7 +80,6 @@ footer{padding:48px 0 64px;border-top:1px solid var(--atlas-blue)}
 #toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--atlas-ink);color:var(--atlas-paper);padding:12px 22px;font:400 14px/1.5 var(--font-mono);opacity:0;pointer-events:none;transition:opacity .25s;z-index:200;max-width:82%}
 #toast.show{opacity:1}
 #copy-source{display:none}
-.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .nosupport{display:none;padding:24px;border:1px solid var(--atlas-blue);color:var(--atlas-ink)}
 body.no-canvas .nosupport{display:block}
 </style>
@@ -106,90 +88,66 @@ body.no-canvas .nosupport{display:block}
 
 <div class="wrap">
   <header class="nav">
-    <span class="nav-mark">ZENTAO-PRO9-MCP · CYANOTYPE ATLAS</span>
+    <span class="nav-mark">ZENTAO-PRO9-MCP</span>
     <span class="nav-right"><a href="https://github.com/zgh1949/zentao_9.0.3_mcp">GITHUB</a> · <a href="https://www.npmjs.com/package/zentao-pro9-mcp">NPM</a> · <a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">NOTES</a></span>
   </header>
 
   <main>
 
-    <!-- 图版 -->
-    <section class="plate" id="plate">
-      <div class="plate-inner">
-        <div class="plate-fig">
-          <canvas id="specimen" width="600" height="560" aria-label="接触印相标本" role="img"></canvas>
-          <p class="fig-note">PLATE <span id="fig-no">01</span> · CONTACT PRINT · WHOLE VIEW</p>
+    <!-- Hero：深蓝图版 -->
+    <section class="hero">
+      <canvas id="specimen" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="badges">
+          <span class="badge">v0.1.4</span>
+          <span class="badge">MIT</span>
+          <span class="badge">NODE ≥ 18</span>
+          <span class="badge">MCP STDIO</span>
         </div>
-        <div class="plate-label">
-          <div class="plate-no"><span id="plate-no-label">PLATE 01</span><span id="plate-family-label">科 FAMILY</span></div>
-          <h1 class="binomial" id="plate-name">Zentaoia mcp</h1>
-          <p class="authority" id="plate-authority">zgh1949 · 原创数字习作</p>
-          <p class="family" id="plate-common">俗名：连接标本 · MCP 服务器</p>
-          <p class="observation" id="plate-observation">观察记录：一条命令把私有禅道接入 Agent。</p>
-          <div class="controls">
-            <button class="btn btn-prev" id="btn-prev" type="button">上一张 ←</button>
-            <button class="btn btn-next" id="btn-next" type="button">下一张 →</button>
-            <button class="btn" id="btn-view" type="button">整株 / 细节</button>
-            <button class="btn btn-copy" id="connect-btn" type="button">连接 MCP 服务器</button>
-          </div>
-        </div>
-      </div>
-      <span id="plate-live" class="visually-hidden" aria-live="polite"></span>
-    </section>
-
-    <!-- 索引 -->
-    <section class="sec" id="register">
-      <h2 class="sec-title">图版索引</h2>
-      <p class="sec-note">REGISTER · 按学名、俗名或科名检索</p>
-      <div class="lookup">
-        <label for="lookup-input">检索 / INDEX LOOKUP</label>
-        <div class="lookup-wrap">
-          <input id="lookup-input" type="search" autocomplete="off" placeholder="Zentaoia / 连接 / MCP…">
-          <button class="lookup-clear" id="lookup-clear" type="button">清除</button>
-        </div>
-        <p class="lookup-count" id="lookup-count"></p>
-        <p class="lookup-empty" id="lookup-empty" hidden>无匹配结果。<button class="lookup-clear" id="lookup-reset" type="button">重置检索</button></p>
-      </div>
-      <div id="register-list">
-        <div class="register-row current" data-plate="0">
-          <span><span class="marker">▸</span><span class="row-name">Zentaoia mcp</span></span>
-          <span class="row-right"><span class="row-fam">MCP 服务器</span><span class="row-no">PLATE 01</span></span>
-        </div>
-        <div class="register-row" data-plate="1">
-          <span class="row-name">Bugphyllum quattuordecim</span>
-          <span class="row-right"><span class="row-fam">缺陷管理</span><span class="row-no">PLATE 02</span></span>
-        </div>
-        <div class="register-row" data-plate="2">
-          <span class="row-name">Operis ramus</span>
-          <span class="row-right"><span class="row-fam">任务管理</span><span class="row-no">PLATE 03</span></span>
-        </div>
-        <div class="register-row" data-plate="3">
-          <span class="row-name">Indexium foliorum</span>
-          <span class="row-right"><span class="row-fam">图版目录</span><span class="row-no">PLATE 04</span></span>
+        <h1>zentao-pro9-mcp</h1>
+        <p>把私有部署的<b>老版本禅道（ZenTao Pro 9.x）</b>接入 Agent / AI 客户端 —— 查询、创建、解决、关闭 Bug 与任务，26 个工具，读写全通。</p>
+        <p class="hero-note">PLATE 01 · CONTACT PRINT · 量化线场与蓝晒，皆由明暗译线。</p>
+        <div class="controls">
+          <button class="btn btn-copy" id="connect-btn" type="button">连接 MCP 服务器</button>
+          <a class="btn btn-ghost" href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md" target="_blank" rel="noopener">安装文档</a>
         </div>
       </div>
     </section>
 
-    <!-- 工具 -->
+    <!-- 为什么用它 -->
+    <section class="sec" id="features">
+      <h2 class="sec-title">为什么用它</h2>
+      <p class="sec-note">FEATURES</p>
+      <div class="feats">
+        <div class="feat"><h3>兼容老版本禅道</h3><p>面向开源版 RESTful API（16.5+）出现之前的 9.x / Pro 老版本，基于 zentaoPHP 的 PATH_INFO JSON 接口，无需升级禅道。</p></div>
+        <div class="feat"><h3>26 个工具 · 读写全通</h3><p>Bug / 任务 / 需求 / 产品 / 项目，创建、编辑、解决、激活、关闭、转派一应俱全，按 9.0.3 真实表单字段实测打通。</p></div>
+        <div class="feat"><h3>账号密码 · 自动续期</h3><p>用禅道账号密码登录，会话自动续期、永不过期；支持 opencode / Claude Desktop / Cline 等常见 MCP 客户端。</p></div>
+        <div class="feat"><h3>Windows 友好</h3><p>npm 全局安装 + 命令行直接运行，已处理 Windows 下 npx 失效与 PATH_INFO 位置参数等兼容问题。</p></div>
+        <div class="feat"><h3>防数据损坏</h3><p>编辑操作自动保留 product / project / openedBuild 等关键字段，避免"编辑一次把产品归零"的数据事故。</p></div>
+        <div class="feat"><h3>npm 已发布</h3><p>一个命令安装即用，配置走环境变量，无密钥硬编码，详细说明见<a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">安装文档</a>。</p></div>
+      </div>
+    </section>
+
+    <!-- 工具清单 -->
     <section class="sec" id="tools">
       <h2 class="sec-title">工具清单</h2>
       <p class="sec-note">TOOLS · 26 个 MCP 工具</p>
-      <table>
-        <tr><th>查询 · 13</th><th></th></tr>
-        <tr><td>我的 Bug / 我的任务</td><td><code>zentao_my_bugs</code> · <code>zentao_my_tasks</code></td></tr>
-        <tr><td>产品与项目</td><td><code>zentao_list_products</code> · <code>zentao_get_product</code> · <code>zentao_list_product_stories</code> · <code>zentao_get_story</code> · <code>zentao_list_projects</code> · <code>zentao_get_project</code></td></tr>
-        <tr><td>Bug 与任务</td><td><code>zentao_get_bug</code> · <code>zentao_list_bugs</code> · <code>zentao_get_task</code> · <code>zentao_list_tasks</code></td></tr>
-        <tr><th>写操作 · 11</th><th></th></tr>
-        <tr><td>Bug</td><td><code>zentao_create_bug</code> · <code>zentao_update_bug</code> · <code>zentao_resolve_bug</code> · <code>zentao_activate_bug</code> · <code>zentao_close_bug</code> · <code>zentao_assign_bug</code></td></tr>
-        <tr><td>任务</td><td><code>zentao_create_task</code> · <code>zentao_update_task</code> · <code>zentao_start_task</code> · <code>zentao_finish_task</code> · <code>zentao_assign_task</code></td></tr>
-        <tr><th>通用 · 2</th><th></th></tr>
-        <tr><td>任意接口</td><td><code>zentao_raw_get</code> · <code>zentao_raw_post</code></td></tr>
-      </table>
+      <div class="tools">
+        <div class="tool"><span class="tool-desc">我的 Bug / 我的任务</span><span class="tool-name">zentao_my_bugs · zentao_my_tasks</span></div>
+        <div class="tool"><span class="tool-desc">产品</span><span class="tool-name">zentao_list_products · zentao_get_product · zentao_list_product_stories</span></div>
+        <div class="tool"><span class="tool-desc">需求 / 项目</span><span class="tool-name">zentao_get_story · zentao_list_projects · zentao_get_project</span></div>
+        <div class="tool"><span class="tool-desc">Bug 查询</span><span class="tool-name">zentao_get_bug · zentao_list_bugs</span></div>
+        <div class="tool"><span class="tool-desc">任务查询</span><span class="tool-name">zentao_get_task · zentao_list_tasks</span></div>
+        <div class="tool"><span class="tool-desc">Bug 写操作</span><span class="tool-name">zentao_create_bug · zentao_update_bug · zentao_resolve_bug · zentao_activate_bug · zentao_close_bug · zentao_assign_bug</span></div>
+        <div class="tool"><span class="tool-desc">任务写操作</span><span class="tool-name">zentao_create_task · zentao_update_task · zentao_start_task · zentao_finish_task · zentao_assign_task</span></div>
+        <div class="tool"><span class="tool-desc">通用接口</span><span class="tool-name">zentao_raw_get · zentao_raw_post</span></div>
+      </div>
     </section>
 
     <!-- 用法 -->
     <section class="sec" id="usage">
       <h2 class="sec-title">对 Agent 说人话</h2>
-      <p class="sec-note">USAGE · 复制提示词，或直接口述</p>
+      <p class="sec-note">USAGE</p>
       <table>
         <tr><th>你想说</th><th>Agent 调用</th></tr>
         <tr><td>“看看我名下有哪些 Bug”</td><td><code>zentao_my_bugs</code></td></tr>
@@ -263,174 +221,51 @@ body.no-canvas .nosupport{display:block}
 
 if (!document.createElement('canvas').getContext) { document.body.classList.add('no-canvas'); return; }
 
-/* ---------- 图版数据 ---------- */
-var PLATES = [
-  { no: '01', name: 'Zentaoia mcp', authority: 'zgh1949 · 原创数字习作', family: 'MCP 服务器', common: '连接标本',
-    observation: '一条命令把私有禅道接入 Agent；账号密码自动续期。', seed: 11 },
-  { no: '02', name: 'Bugphyllum quattuordecim', authority: 'zgh1949 · 原创数字习作', family: '缺陷管理', common: '缺陷图鉴',
-    observation: '创建、编辑、解决、激活、关闭、转派，全流程可操作。', seed: 29 },
-  { no: '03', name: 'Operis ramus', authority: 'zgh1949 · 原创数字习作', family: '任务管理', common: '任务枝',
-    observation: '开始、完成、转派，工时入账；字段自动保留防损坏。', seed: 47 },
-  { no: '04', name: 'Indexium foliorum', authority: 'zgh1949 · 原创数字习作', family: '图版目录', common: '索引叶',
-    observation: '检索学名、俗名或科名；当前行有文字标记。', seed: 61 }
-];
-var cur = 0, detail = false;
-
-/* ---------- 确定性 PRNG（供标本绘制） ---------- */
-function makeRng(seed) {
-  var s = seed >>> 0;
-  return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-}
-
-/* ---------- 接触印相：程序化绘制标本 ---------- */
+/* 深蓝图版背景：装饰性接触印相标本（低透明度，不干扰文字） */
+function makeRng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 var cv = document.getElementById('specimen');
 var ctx = cv.getContext('2d');
 var W = 600, H = 560;
 var PAPER = '#f3f1de', WASH = '#a5d2e1', BLUE = '#083e78';
+cv.width = W; cv.height = H;
 
-function drawBranch(rng, x, y, ang, len, thickness, depth) {
+function branch(rng, x, y, ang, len, th, depth) {
   if (depth <= 0 || len < 6) return;
-  var endX = x + Math.cos(ang) * len;
-  var endY = y + Math.sin(ang) * len;
-  /* 主轴接近不透明 */
-  ctx.strokeStyle = PAPER;
-  ctx.globalAlpha = thickness > 2 ? 0.95 : 0.8;
-  ctx.lineWidth = thickness;
-  ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(endX, endY); ctx.stroke();
-  /* 末端叶片：透光 60–90% */
+  var ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
+  ctx.strokeStyle = PAPER; ctx.globalAlpha = th > 2 ? 0.9 : 0.75; ctx.lineWidth = th; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
   var nLeaf = 2 + (rng() * 3 | 0);
   for (var i = 0; i < nLeaf; i++) {
     var la = ang + (rng() - 0.5) * 1.6 + (i === 0 ? 0.5 : -0.5);
-    var ll = len * (0.22 + rng() * 0.2);
-    var lx = x + (endX - x) * (0.4 + rng() * 0.5);
-    var ly = y + (endY - y) * (0.4 + rng() * 0.5);
-    var ex = lx + Math.cos(la) * ll, ey = ly + Math.sin(la) * ll;
+    var ll = len * (0.2 + rng() * 0.2);
+    var lx = x + (ex - x) * (0.4 + rng() * 0.5), ly = y + (ey - y) * (0.4 + rng() * 0.5);
     ctx.globalAlpha = 0.6 + rng() * 0.3;
-    ctx.strokeStyle = rng() > 0.5 ? PAPER : WASH;
-    ctx.lineWidth = Math.max(1, thickness * 0.4);
-    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(ex, ey); ctx.stroke();
-    /* 小叶 */
-    var leafLen = ll * 0.7, tipX = ex, tipY = ey;
-    var lAng = Math.atan2(ey - ly, ex - lx);
-    ctx.globalAlpha = 0.7;
-    ctx.fillStyle = PAPER;
-    ctx.beginPath();
-    ctx.ellipse(ex, ey, leafLen, leafLen * 0.3, lAng, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.strokeStyle = rng() > 0.5 ? PAPER : WASH; ctx.lineWidth = Math.max(1, th * 0.4);
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + Math.cos(la) * ll, ly + Math.sin(la) * ll); ctx.stroke();
+    ctx.globalAlpha = 0.7; ctx.fillStyle = PAPER;
+    ctx.beginPath(); ctx.ellipse(lx + Math.cos(la) * ll, ly + Math.sin(la) * ll, ll * 0.7, ll * 0.2, la, 0, Math.PI * 2); ctx.fill();
   }
-  /* 侧枝 */
   var nSub = rng() > 0.6 ? 2 : 1;
   for (var s = 0; s < nSub; s++) {
-    var sa = ang + (rng() - 0.5) * 1.1;
-    drawBranch(rng, endX, endY, sa, len * (0.5 + rng() * 0.2), thickness * 0.6, depth - 1);
+    branch(rng, ex, ey, ang + (rng() - 0.5) * 1.1, len * (0.5 + rng() * 0.2), th * 0.6, depth - 1);
   }
 }
-
 function drawSpecimen() {
-  ctx.save();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = BLUE; ctx.fillRect(0, 0, W, H);
-  if (detail) {
-    /* 细节：只裁切标本层（裁到中上枝区），放大 2.2× */
-    var scale = 2.2;
-    ctx.setTransform(scale, 0, 0, scale, -W * 0.28, -H * 0.22);
-    ctx.beginPath(); ctx.rect(0, 0, W / scale, H / scale); ctx.clip();
-  }
-  var rng = makeRng(PLATES[cur].seed);
-  var bx = W * 0.5, baseY = H * 0.9;
-  /* 附着点 */
-  ctx.fillStyle = PAPER; ctx.globalAlpha = 0.9;
-  ctx.beginPath(); ctx.ellipse(bx, baseY, 26, 10, 0, 0, Math.PI * 2); ctx.fill();
-  drawBranch(rng, bx, baseY, -Math.PI / 2, H * 0.42, 9, 5);
-  /* 纸张纤维：轻微边缘散射（低透明度细线，不干扰小字号） */
-  ctx.globalAlpha = 0.06;
-  ctx.strokeStyle = WASH; ctx.lineWidth = 0.6;
-  for (var i = 0; i < 90; i++) {
+  var rng = makeRng(11);
+  ctx.fillStyle = PAPER; ctx.globalAlpha = 0.85;
+  ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.9, 26, 10, 0, 0, Math.PI * 2); ctx.fill();
+  branch(rng, W * 0.5, H * 0.9, -Math.PI / 2, H * 0.42, 9, 5);
+  ctx.globalAlpha = 0.05; ctx.strokeStyle = WASH; ctx.lineWidth = 0.6;
+  for (var i = 0; i < 80; i++) {
     var fx = rng() * W, fy = rng() * H;
     ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + (rng() - 0.5) * 14, fy + (rng() - 0.5) * 14); ctx.stroke();
   }
   ctx.globalAlpha = 1;
-  ctx.restore();
 }
+drawSpecimen();
 
-function renderLabel() {
-  var p = PLATES[cur];
-  document.getElementById('plate-name').textContent = p.name;
-  document.getElementById('plate-authority').textContent = p.authority;
-  document.getElementById('plate-common').textContent = '俗名：' + p.common + ' · ' + p.family;
-  document.getElementById('plate-observation').textContent = '观察记录：' + p.observation;
-  document.getElementById('plate-no-label').textContent = 'PLATE ' + p.no;
-  document.getElementById('plate-family-label').textContent = '科 ' + p.family;
-  document.getElementById('fig-no').textContent = p.no;
-  document.getElementById('fig-note').textContent = 'PLATE ' + p.no + ' · CONTACT PRINT · ' + (detail ? 'DETAIL VIEW' : 'WHOLE VIEW');
-  /* 图版切换时回到整株 */
-  /* 当前注册行标记 */
-  var rows = document.querySelectorAll('.register-row');
-  for (var i = 0; i < rows.length; i++) {
-    rows[i].classList.toggle('current', i === cur);
-    rows[i].querySelector('.marker').style.visibility = i === cur ? 'visible' : 'hidden';
-  }
-  drawSpecimen();
-}
-
-function setPlate(i, announce) {
-  cur = ((i % PLATES.length) + PLATES.length) % PLATES.length;
-  if (detail) { detail = false; } /* 换图版重置为整株 */
-  renderLabel();
-  if (announce) document.getElementById('plate-live').textContent = '图版 ' + PLATES[cur].no + ' · ' + PLATES[cur].name;
-}
-
-document.getElementById('btn-prev').addEventListener('click', function () { setPlate(cur - 1, true); });
-document.getElementById('btn-next').addEventListener('click', function () { setPlate(cur + 1, true); });
-document.getElementById('btn-view').addEventListener('click', function () {
-  detail = !detail; renderLabel();
-  document.getElementById('btn-view').setAttribute('aria-pressed', String(detail));
-});
-document.getElementById('btn-view').setAttribute('aria-pressed', 'false');
-
-/* 索引：检索 */
-var registerRows = [].slice.call(document.querySelectorAll('.register-row'));
-var input = document.getElementById('lookup-input');
-var countEl = document.getElementById('lookup-count');
-var emptyEl = document.getElementById('lookup-empty');
-function applyFilter() {
-  var q = input.value.trim().toLowerCase();
-  var shown = 0;
-  registerRows.forEach(function (row) {
-    var hay = (row.getAttribute('data-plate') !== null) ? row.textContent.toLowerCase() : '';
-    var match = !q || hay.indexOf(q) >= 0;
-    row.hidden = !match;
-    if (match) shown++;
-  });
-  if (shown === 0) {
-    countEl.textContent = '无匹配 · 已重置检索';
-    emptyEl.hidden = false;
-    registerRows.forEach(function (r) { r.hidden = false; }); /* 注册表无匹配：重置过滤器 */
-  } else {
-    countEl.textContent = shown + ' 结果';
-    emptyEl.hidden = true;
-  }
-}
-input.addEventListener('input', applyFilter);
-document.getElementById('lookup-clear').addEventListener('click', function () { input.value = ''; applyFilter(); input.focus(); });
-document.getElementById('lookup-reset').addEventListener('click', function () { input.value = ''; applyFilter(); input.focus(); });
-applyFilter();
-
-/* 注册行：打开图版 */
-registerRows.forEach(function (row) {
-  row.addEventListener('click', function () {
-    var idx = row.getAttribute('data-plate');
-    if (idx === null) return;
-    setPlate(parseInt(idx, 10), true);
-    document.getElementById('plate').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-});
-
-renderLabel();
-
-/* ---------- Copy prompt（保留现有功能） ---------- */
+/* Copy prompt（保留现有功能） */
 var connectBtn = document.getElementById('connect-btn');
 var toast = document.getElementById('toast');
 var copySource = document.getElementById('copy-source');
