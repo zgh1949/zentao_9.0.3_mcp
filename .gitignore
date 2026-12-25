@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+*.log
+*.tgz
+.npmrc
+_probe/
+opencode.jsonc
+opencode.json

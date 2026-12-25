@@ -1,0 +1,39 @@
+{
+  "name": "zentao-pro9-mcp",
+  "version": "0.1.0",
+  "description": "MCP (Model Context Protocol) server for privately deployed ZenTao Pro 9.x (禅道专业版老版本). Uses the legacy zentaoPHP JSON API (.json pages + login session).",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "zentao-mcp": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "selftest": "node src/selftest.js",
+    "login-test": "node src/login-test.js"
+  },
+  "keywords": [
+    "mcp",
+    "zentao",
+    "禅道",
+    "model-context-protocol"
+  ],
+  "license": "MIT",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://your-git-host/your-org/zentao-pro9-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.0"
+  }
+}
