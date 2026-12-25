@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zentao-pro9-mcp · 禅道老版本 Agent 接入</title>
+<meta name="description" content="zentao-pro9-mcp —— 把私有部署的老版本禅道（ZenTao Pro 9.x）接入 Agent/AI 客户端的 MCP 服务器。26 个工具，读写全通。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐛</text></svg>">
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #59636e;
+    --border: #d0d7de;
+    --accent: #2d7d46;
+    --accent-soft: #e6f4ea;
+    --code-bg: #f3f4f6;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; text-align: center; }
+  .badge {
+    display: inline-block; padding: 4px 12px; margin: 2px 4px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600;
+    border: 1px solid #c8e6cf;
+  }
+  h1 { font-size: 44px; margin: 18px 0 12px; letter-spacing: -0.5px; }
+  h1 span { color: var(--accent); }
+  .tagline { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 auto 24px; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 8px; font-size: 16px; font-weight: 600;
+    margin: 6px; transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(45,125,70,.25); text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .code {
+    background: #0d1117; color: #c9d1d9; padding: 4px 8px; border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; font-size: 14px;
+  }
+
+  /* sections */
+  section { padding: 40px 0; }
+  .sec-title { font-size: 26px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .sec-title::before { content: ""; width: 8px; height: 26px; background: var(--accent); border-radius: 4px; }
+  .grid { display: grid; gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; transition: box-shadow .15s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  .cards3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .cards2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card h3 { font-size: 17px; margin-bottom: 8px; }
+  .card p, .card li { color: var(--muted); font-size: 14px; }
+  .card ul { padding-left: 18px; }
+
+  /* tools */
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 13px; font-family: ui-monospace, Consolas, monospace;
+  }
+  .tool:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* install */
+  pre {
+    background: #0d1117; color: #c9d1d9; border-radius: 10px; padding: 16px 18px;
+    overflow-x: auto; font-size: 14px; line-height: 1.5; margin: 12px 0;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+  }
+  pre .c { color: #7d8590; }
+  pre .k { color: #79c0ff; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  th { background: var(--card); }
+
+  footer { padding: 40px 0 60px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer a { margin: 0 8px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- hero -->
+  <div class="hero">
+    <div>
+      <span class="badge">v0.1.4</span>
+      <span class="badge">MIT</span>
+      <span class="badge">Node ≥ 18</span>
+      <span class="badge">MCP stdio</span>
+    </div>
+    <h1>zentao-<span>pro9</span>-mcp</h1>
+    <p class="tagline">把私有部署的<b>老版本禅道（ZenTao Pro 9.x）</b>接入 Agent / AI 客户端 —— 查询、创建、解决、关闭 Bug 与任务，26 个工具，读写全通。</p>
+    <div>
+      <a class="btn btn-primary" href="#quickstart">快速开始</a>
+      <a class="btn btn-outline" href="#tools">查看工具</a>
+    </div>
+    <p style="margin-top:20px; color:var(--muted); font-size:14px;">
+      安装：<span class="code">npm install -g zentao-pro9-mcp</span>
+    </p>
+  </div>
+
+  <!-- features -->
+  <section>
+    <h2 class="sec-title">为什么用它</h2>
+    <div class="grid cards3">
+      <div class="card"><h3>🐘 兼容老版本禅道</h3><p>面向开源版 RESTful API（16.5+）出现之前的 9.x / Pro 老版本，基于 zentaoPHP 的 PATH_INFO JSON 接口，无需升级禅道。</p></div>
+      <div class="card"><h3>🧰 26 个工具 · 读写全通</h3><p>Bug / 任务 / 需求 / 产品 / 项目，创建、编辑、解决、激活、关闭、转派一应俱全，全部按 9.0.3 真实表单字段实测打通。</p></div>
+      <div class="card"><h3>🔑 账号密码 · 自动续期</h3><p>用禅道账号密码登录，会话自动续期、永不过期；支持 opencode / Claude Desktop / Cline 等常见 MCP 客户端。</p></div>
+      <div class="card"><h3>🪟 Windows 友好</h3><p>npm 全局安装 + 命令行直接运行，已处理 Windows 下 npx 失效与 PATH_INFO 位置参数等兼容问题。</p></div>
+      <div class="card"><h3>🛡️ 防数据损坏</h3><p>编辑操作自动保留 product / project / openedBuild 等关键字段，避免"编辑一次把产品归零"的数据事故。</p></div>
+      <div class="card"><h3>📦 一个命令安装</h3><p>已发布 npm，<span class="code">npm i -g zentao-pro9-mcp</span> 即可全局使用，配置走环境变量，无密钥硬编码。</p></div>
+    </div>
+  </section>
+
+  <!-- tools -->
+  <section id="tools">
+    <h2 class="sec-title">工具清单（26 个）</h2>
+    <p style="color:var(--muted); margin-bottom:16px;">查询 · 13 个</p>
+    <div class="tools">
+      <span class="tool">zentao_whoami</span><span class="tool">zentao_my_bugs</span><span class="tool">zentao_my_tasks</span>
+      <span class="tool">zentao_list_products</span><span class="tool">zentao_get_product</span><span class="tool">zentao_list_product_stories</span>
+      <span class="tool">zentao_get_story</span><span class="tool">zentao_list_projects</span><span class="tool">zentao_get_project</span>
+      <span class="tool">zentao_get_bug</span><span class="tool">zentao_list_bugs</span><span class="tool">zentao_get_task</span><span class="tool">zentao_list_tasks</span>
+    </div>
+    <p style="color:var(--muted); margin:18px 0 16px;">写操作 · 11 个</p>
+    <div class="tools">
+      <span class="tool">zentao_create_bug</span><span class="tool">zentao_update_bug</span><span class="tool">zentao_resolve_bug</span>
+      <span class="tool">zentao_activate_bug</span><span class="tool">zentao_close_bug</span><span class="tool">zentao_assign_bug</span>
+      <span class="tool">zentao_create_task</span><span class="tool">zentao_update_task</span><span class="tool">zentao_start_task</span>
+      <span class="tool">zentao_finish_task</span><span class="tool">zentao_assign_task</span>
+    </div>
+    <p style="color:var(--muted); margin:18px 0 16px;">通用 · 2 个</p>
+    <div class="tools">
+      <span class="tool">zentao_raw_get</span><span class="tool">zentao_raw_post</span>
+    </div>
+  </section>
+
+  <!-- quickstart -->
+  <section id="quickstart">
+    <h2 class="sec-title">快速开始</h2>
+    <div class="grid cards2">
+      <div class="card">
+        <h3>1. 安装</h3>
+        <pre><span class="c"># npm 全局安装（推荐）</span>
+npm install -g zentao-pro9-mcp
+<span class="c"># 或 npx 按需</span>
+npx -y -p zentao-pro9-mcp zentao-mcp</pre>
+      </div>
+      <div class="card">
+        <h3>2. 验证登录</h3>
+        <pre>ZENTAO_BASE_URL=https://<span class="c">你的禅道地址</span>/pro \
+ZENTAO_ACCOUNT=<span class="c">账号</span> ZENTAO_PASSWORD=<span class="c">密码</span> \
+zentao-mcp</pre>
+        <p style="margin-top:8px;">或用项目内脚本 <span class="code">npm run login-test</span> 交互式验证。</p>
+      </div>
+      <div class="card">
+        <h3>3. 配置（环境变量）</h3>
+        <table>
+          <tr><th>变量</th><th>说明</th></tr>
+          <tr><td><b>ZENTAO_BASE_URL</b></td><td>禅道根地址（必填）</td></tr>
+          <tr><td><b>ZENTAO_ACCOUNT</b></td><td>禅道账号</td></tr>
+          <tr><td><b>ZENTAO_PASSWORD</b></td><td>禅道密码（推荐）</td></tr>
+          <tr><td><b>ZENTAO_SESSION_ID</b></td><td>zentaosid cookie（备选）</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>4. 接入 opencode</h3>
+        <pre>opencode mcp add zentao --global \
+  --env ZENTAO_BASE_URL=https://<span class="c">...</span>/pro \
+  --env ZENTAO_ACCOUNT=<span class="c">账号</span> \
+  --env ZENTAO_PASSWORD=<span class="c">密码</span> \
+  -- zentao-mcp</pre>
+        <p style="margin-top:8px;">Claude Desktop / Cline 的配置示例见 <a href="#faq">项目文档</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- usage -->
+  <section>
+    <h2 class="sec-title">对 Agent 说人话</h2>
+    <div class="card">
+      <table>
+        <tr><th>你想说</th><th>Agent 调用</th></tr>
+        <tr><td>“看看我名下有哪些 Bug”</td><td><span class="code">zentao_my_bugs</span></td></tr>
+        <tr><td>“统计项目 58 的任务状态分布”</td><td><span class="code">zentao_list_tasks</span></td></tr>
+        <tr><td>“Bug 9091 是什么，详细讲讲”</td><td><span class="code">zentao_get_bug</span></td></tr>
+        <tr><td>“在 CCMS 建个 Bug：标题 xxx，指派给 yyy”</td><td><span class="code">zentao_create_bug</span></td></tr>
+        <tr><td>“把任务 3569 标记为开始”</td><td><span class="code">zentao_start_task</span></td></tr>
+        <tr><td>“解决 Bug 9072，方案已修复”</td><td><span class="code">zentao_resolve_bug</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section id="faq">
+    <h2 class="sec-title">常见问题</h2>
+    <div class="grid cards2">
+      <div class="card"><h3>会话失效？</h3><p>改用账号密码认证会自动续期；或重新获取 <span class="code">zentaosid</span> 更新配置。</p></div>
+      <div class="card"><h3>权限不足？</h3><p>返回 <span class="code">user-deny</span> 表示账号无该模块权限，需管理员在禅道后台开通。</p></div>
+      <div class="card"><h3>Windows 下 npx 报错？</h3><p>老 nvm 的 npx 捆绑旧 npm 会报 <span class="code">cb.apply is not a function</span>，改用全局安装 + <span class="code">zentao-mcp</span> 命令。</p></div>
+      <div class="card"><h3>raw 接口怎么传参？</h3><p>禅道 9 的 PATH_INFO 严格按位置传参，<span class="code">args</span> 顺序必须与方法签名一致。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <a href="https://github.com/zgh1949/zentao_9.0.3_mcp">GitHub</a>
+      <a href="https://www.npmjs.com/package/zentao-pro9-mcp">npm</a>
+      <a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">安装文档</a>
+    </p>
+    <p style="margin-top:10px;">zentao-pro9-mcp · MIT License · 针对私有部署的 ZenTao Pro 9.x</p>
+  </footer>
+
+</div>
+</body>
+</html>
