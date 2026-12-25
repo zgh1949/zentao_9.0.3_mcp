@@ -15,7 +15,7 @@
     --border: #d0d7de;
     --accent: #2d7d46;
     --accent-soft: #e6f4ea;
-    --code-bg: #f3f4f6;
+    --code-bg: #0d1117;
     --radius: 12px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +28,7 @@
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
   /* hero */
-  .hero { padding: 64px 0 40px; text-align: center; }
+  .hero { padding: 72px 0 48px; text-align: center; }
   .badge {
     display: inline-block; padding: 4px 12px; margin: 2px 4px; border-radius: 999px;
     background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600;
@@ -36,23 +36,23 @@
   }
   h1 { font-size: 44px; margin: 18px 0 12px; letter-spacing: -0.5px; }
   h1 span { color: var(--accent); }
-  .tagline { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 auto 24px; }
+  .tagline { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 auto; }
   .btn {
     display: inline-block; padding: 12px 26px; border-radius: 8px; font-size: 16px; font-weight: 600;
-    margin: 6px; transition: transform .12s, box-shadow .12s;
+    margin: 24px 6px 0; transition: transform .12s, box-shadow .12s;
   }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(45,125,70,.25); text-decoration: none; }
   .btn-primary { background: var(--accent); color: #fff; }
-  .btn-outline { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   .code {
-    background: #0d1117; color: #c9d1d9; padding: 4px 8px; border-radius: 6px;
-    font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; font-size: 14px;
+    background: #f0f1f3; color: #24292f; padding: 3px 8px; border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; font-size: 13px;
   }
 
   /* sections */
   section { padding: 40px 0; }
-  .sec-title { font-size: 26px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .sec-title { font-size: 26px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
   .sec-title::before { content: ""; width: 8px; height: 26px; background: var(--accent); border-radius: 4px; }
+  .sec-desc { color: var(--muted); margin-bottom: 20px; }
   .grid { display: grid; gap: 16px; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -73,28 +73,34 @@
   }
   .tool:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* install */
+  /* connect (LangChain style) */
+  .connect { text-align: center; }
+  .connect-card {
+    max-width: 680px; margin: 20px auto 0; background: var(--card);
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; text-align: left;
+  }
+  .connect-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 18px; border-bottom: 1px solid var(--border); background: #fafbfc;
+  }
+  .connect-head b { font-size: 15px; }
+  .copy-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 8px;
+    padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .copy-btn:hover { filter: brightness(1.08); }
+  .copy-btn.ok { background: #1a7f37; }
   pre {
-    background: #0d1117; color: #c9d1d9; border-radius: 10px; padding: 16px 18px;
-    overflow-x: auto; font-size: 14px; line-height: 1.5; margin: 12px 0;
+    background: var(--code-bg); color: #c9d1d9; border-radius: 0; padding: 18px;
+    overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 0;
     font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
   }
-  pre .c { color: #7d8590; }
-  pre .k { color: #79c0ff; }
+  .connect-foot { padding: 12px 18px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+
+  /* usage */
   table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
   th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
   th { background: var(--card); }
-
-  /* copy code blocks */
-  .codebox { position: relative; margin: 10px 0; }
-  .copy-btn {
-    position: absolute; top: 10px; right: 10px; z-index: 2;
-    background: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px;
-    padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
-  }
-  .copy-btn:hover { background: #30363d; color: #fff; }
-  .copy-btn.ok { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .codebox pre { margin: 0; }
 
   footer { padding: 40px 0 60px; text-align: center; color: var(--muted); font-size: 14px; }
   footer a { margin: 0 8px; }
@@ -114,13 +120,7 @@
     </div>
     <h1>zentao-<span>pro9</span>-mcp</h1>
     <p class="tagline">把私有部署的<b>老版本禅道（ZenTao Pro 9.x）</b>接入 Agent / AI 客户端 —— 查询、创建、解决、关闭 Bug 与任务，26 个工具，读写全通。</p>
-    <div>
-      <a class="btn btn-primary" href="#quickstart">快速开始</a>
-      <a class="btn btn-outline" href="#tools">查看工具</a>
-    </div>
-    <p style="margin-top:20px; color:var(--muted); font-size:14px;">
-      安装：<span class="code">npm install -g zentao-pro9-mcp</span>
-    </p>
+    <a class="btn btn-primary" href="#connect">连接 MCP 服务器</a>
   </div>
 
   <!-- features -->
@@ -132,7 +132,7 @@
       <div class="card"><h3>🔑 账号密码 · 自动续期</h3><p>用禅道账号密码登录，会话自动续期、永不过期；支持 opencode / Claude Desktop / Cline 等常见 MCP 客户端。</p></div>
       <div class="card"><h3>🪟 Windows 友好</h3><p>npm 全局安装 + 命令行直接运行，已处理 Windows 下 npx 失效与 PATH_INFO 位置参数等兼容问题。</p></div>
       <div class="card"><h3>🛡️ 防数据损坏</h3><p>编辑操作自动保留 product / project / openedBuild 等关键字段，避免"编辑一次把产品归零"的数据事故。</p></div>
-      <div class="card"><h3>📦 一个命令安装</h3><p>已发布 npm，<span class="code">npm i -g zentao-pro9-mcp</span> 即可全局使用，配置走环境变量，无密钥硬编码。</p></div>
+      <div class="card"><h3>📦 npm 已发布</h3><p>一个命令安装即用，配置走环境变量，无密钥硬编码，详细说明见<a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">安装文档</a>。</p></div>
     </div>
   </section>
 
@@ -159,85 +159,16 @@
     </div>
   </section>
 
-  <!-- quickstart -->
-  <section id="quickstart">
-    <h2 class="sec-title">快速开始</h2>
-    <div class="grid cards2">
-      <div class="card">
-        <h3>1. 安装</h3>
-        <pre><span class="c"># npm 全局安装（推荐）</span>
-npm install -g zentao-pro9-mcp
-<span class="c"># 或 npx 按需</span>
-npx -y -p zentao-pro9-mcp zentao-mcp</pre>
+  <!-- connect (LangChain style) -->
+  <section id="connect" class="connect">
+    <h2 class="sec-title" style="justify-content:center;">连接 zentao-pro9-mcp MCP 服务器</h2>
+    <p class="sec-desc">把 zentao-pro9-mcp 接入你的 Agent，让它直接查询、创建、解决、关闭禅道里的 Bug 与任务。复制下面的配置，粘贴到你的 Agent 客户端即可。</p>
+    <div class="connect-card">
+      <div class="connect-head">
+        <b>MCP 服务器配置</b>
+        <button class="copy-btn" data-target="code-connect">Copy prompt</button>
       </div>
-      <div class="card">
-        <h3>2. 验证登录</h3>
-        <pre>ZENTAO_BASE_URL=https://<span class="c">你的禅道地址</span>/pro \
-ZENTAO_ACCOUNT=<span class="c">账号</span> ZENTAO_PASSWORD=<span class="c">密码</span> \
-zentao-mcp</pre>
-        <p style="margin-top:8px;">或用项目内脚本 <span class="code">npm run login-test</span> 交互式验证。</p>
-      </div>
-      <div class="card">
-        <h3>3. 配置（环境变量）</h3>
-        <table>
-          <tr><th>变量</th><th>说明</th></tr>
-          <tr><td><b>ZENTAO_BASE_URL</b></td><td>禅道根地址（必填）</td></tr>
-          <tr><td><b>ZENTAO_ACCOUNT</b></td><td>禅道账号</td></tr>
-          <tr><td><b>ZENTAO_PASSWORD</b></td><td>禅道密码（推荐）</td></tr>
-          <tr><td><b>ZENTAO_SESSION_ID</b></td><td>zentaosid cookie（备选）</td></tr>
-        </table>
-      </div>
-      <div class="card">
-        <h3>4. 接入 opencode</h3>
-        <pre>opencode mcp add zentao --global \
-  --env ZENTAO_BASE_URL=https://<span class="c">...</span>/pro \
-  --env ZENTAO_ACCOUNT=<span class="c">账号</span> \
-  --env ZENTAO_PASSWORD=<span class="c">密码</span> \
-  -- zentao-mcp</pre>
-        <p style="margin-top:8px;">Claude Desktop / Cline 的配置示例见 <a href="#faq">项目文档</a>。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- copy to agent -->
-  <section id="copy">
-    <h2 class="sec-title">复制给 Agent 工具</h2>
-    <p style="color:var(--muted); margin-bottom:8px;">点"复制"拿到配置，直接粘贴到对应的 Agent 客户端即可接入（替换成你的禅道地址与账号）。</p>
-
-    <div class="grid cards2">
-      <div class="card">
-        <h3>opencode · 命令行</h3>
-        <div class="codebox">
-          <button class="copy-btn" data-target="code-oc-cli">复制</button>
-          <pre id="code-oc-cli">opencode mcp add zentao --global \
-  --env ZENTAO_BASE_URL=https://zentao.example.com/pro \
-  --env ZENTAO_ACCOUNT=你的禅道账号 \
-  --env ZENTAO_PASSWORD=你的禅道密码 \
-  -- zentao-mcp</pre>
-        </div>
-      </div>
-      <div class="card">
-        <h3>opencode · 配置文件</h3>
-        <div class="codebox">
-          <button class="copy-btn" data-target="code-oc-json">复制</button>
-          <pre id="code-oc-json">{
-  "mcp": { "servers": { "zentao": {
-    "type": "local",
-    "command": ["npx", "-y", "-p", "zentao-pro9-mcp", "zentao-mcp"],
-    "environment": {
-      "ZENTAO_BASE_URL": "https://zentao.example.com/pro",
-      "ZENTAO_ACCOUNT": "你的禅道账号",
-      "ZENTAO_PASSWORD": "你的禅道密码"
-    }
-  } } }
-}</pre>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Claude Desktop</h3>
-        <div class="codebox">
-          <button class="copy-btn" data-target="code-claude">复制</button>
-          <pre id="code-claude">{
+      <pre id="code-connect">{
   "mcpServers": {
     "zentao": {
       "command": "npx",
@@ -250,39 +181,7 @@ zentao-mcp</pre>
     }
   }
 }</pre>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Cline / 其他 stdio 客户端</h3>
-        <div class="codebox">
-          <button class="copy-btn" data-target="code-cline">复制</button>
-          <pre id="code-cline">{
-  "mcpServers": {
-    "zentao": {
-      "command": "npx",
-      "args": ["-y", "-p", "zentao-pro9-mcp", "zentao-mcp"],
-      "env": {
-        "ZENTAO_BASE_URL": "https://zentao.example.com/pro",
-        "ZENTAO_ACCOUNT": "你的禅道账号",
-        "ZENTAO_PASSWORD": "你的禅道密码"
-      }
-    }
-  }
-}</pre>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px;">
-      <h3>安装 & 验证</h3>
-      <div class="codebox">
-        <button class="copy-btn" data-target="code-install">复制</button>
-        <pre id="code-install"># 全局安装
-npm install -g zentao-pro9-mcp
-
-# 交互式验证登录（密码不回显）
-cd zentao-pro9-mcp && npm run login-test</pre>
-      </div>
+      <div class="connect-foot">替换 <span class="code">ZENTAO_BASE_URL</span> 为你的禅道地址、<span class="code">ZENTAO_ACCOUNT / ZENTAO_PASSWORD</span> 为你的账号密码。详细安装命令见 <a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">安装文档</a>。</div>
     </div>
   </section>
 
@@ -325,15 +224,15 @@ cd zentao-pro9-mcp && npm run login-test</pre>
 </div>
 
 <script>
-// 一键复制代码块
+// 一键复制
 document.querySelectorAll('.copy-btn').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var pre = document.getElementById(btn.getAttribute('data-target'));
     var text = pre ? pre.textContent.trim() : '';
     var done = function () {
-      btn.textContent = '已复制 ✓';
+      btn.textContent = 'Copied ✓';
       btn.classList.add('ok');
-      setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('ok'); }, 1500);
+      setTimeout(function () { btn.textContent = 'Copy prompt'; btn.classList.remove('ok'); }, 1600);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
@@ -344,14 +243,10 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
 });
 function fallback(text, done) {
   var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
   try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
-  done();
+  document.body.removeChild(ta); done();
 }
 </script>
 </body>
