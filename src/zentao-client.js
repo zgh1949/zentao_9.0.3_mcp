@@ -27,6 +27,21 @@ export class ZentaoError extends Error {
 
 const LOGIN_RE = /user-login/i;
 
+/** Convert a ZenTao error message (string | array | object) into readable text. */
+function msgText(message, fallback) {
+  if (typeof message === 'string' && message) return message;
+  if (Array.isArray(message)) return message.filter(Boolean).join('；') || fallback;
+  if (message && typeof message === 'object') {
+    const parts = [];
+    for (const [k, v] of Object.entries(message)) {
+      const t = Array.isArray(v) ? v.join('、') : v;
+      if (t) parts.push(`${k}: ${t}`);
+    }
+    return parts.join('；') || fallback;
+  }
+  return fallback || '禅道操作失败';
+}
+
 export class ZentaoClient {
   /**
    * @param {object} cfg
@@ -217,7 +232,20 @@ export class ZentaoClient {
       throw new ZentaoError(reason, { status: 'failed', reason });
     }
 
-    // Success: prefer data; keep any locate so callers can see where the action ended up.
+    // Action endpoints respond with {result, message, locate} (no status field),
+    // possibly wrapped inside the view envelope as data.
+    const actionData = parsed.data && typeof parsed.data === 'object' ? parsed.data : null;
+    if (actionData && actionData.result === 'fail') {
+      throw new ZentaoError(msgText(actionData.message, path), { result: 'fail' });
+    }
+    if (parsed.result === 'fail') {
+      throw new ZentaoError(msgText(parsed.message, path), { result: 'fail' });
+    }
+
+    // Success: prefer data for view endpoints; keep the full action response for writes.
+    if (parsed.result) {
+      return parsed;
+    }
     if (parsed.data && typeof parsed.data === 'object') {
       return parsed.data;
     }
@@ -227,7 +255,7 @@ export class ZentaoClient {
     return parsed.data ?? {};
   }
 
-  /** Parse the {status, data, md5} envelope; data is a JSON string that we unwrap. */
+  /** Parse the {status, data, md5} envelope or {result, message, locate} action response. */
   _parse(text, httpStatus) {
     let parsed = null;
     try {
@@ -236,11 +264,11 @@ export class ZentaoClient {
       parsed = null;
     }
 
-    if (!parsed || typeof parsed !== 'object' || parsed.status === undefined) {
+    if (!parsed || typeof parsed !== 'object') {
       if (/<html/i.test(text)) {
         throw new ZentaoError('禅道返回了 HTML（通常是登录页/权限页），会话可能已失效', { httpStatus });
       }
-      throw new ZentaoError(`禅道接口返回无法解析的内容（HTTP ${httpStatus}）`, { httpStatus });
+      throw new ZentaoError(`禅道接口返回无法解析的内容（HTTP ${httpStatus}）：${String(text).slice(0, 160)}`, { httpStatus });
     }
 
     let data = parsed.data;

@@ -180,7 +180,7 @@ export function registerTools(server, client) {
         product: productID,
         ...rest,
         steps: rest.steps ?? '[步骤]\n\n[结果]\n\n[期望]',
-        openedBuild: openedBuild ?? 'trunk',
+        'openedBuild[]': Array.isArray(openedBuild) ? openedBuild : [openedBuild || 'trunk'],
         status: 'active',
       };
       return client.api('bug', 'create', { args: [productID], formData });
@@ -208,10 +208,7 @@ export function registerTools(server, client) {
       browser: z.string().optional(),
     },
     async ({ bugID, ...rest }) =>
-      client.api('bug', 'edit', {
-        args: [bugID],
-        formData: { ...rest, lastEditedDate: new Date().toISOString().slice(0, 19).replace('T', ' ') },
-      })
+      client.api('bug', 'edit', { args: [bugID], formData: { ...rest } })
   );
 
   tool(
@@ -291,7 +288,7 @@ export function registerTools(server, client) {
     async ({ projectID, mailto, ...rest }) =>
       client.api('task', 'create', {
         args: [projectID],
-        formData: { project: projectID, ...rest, mailto: mailto ?? [], status: 'wait' },
+        formData: { project: projectID, ...rest, 'mailto[]': mailto ?? [], status: 'wait' },
       })
   );
 
@@ -315,10 +312,7 @@ export function registerTools(server, client) {
       deadline: z.string().optional(),
     },
     async ({ taskID, ...rest }) =>
-      client.api('task', 'edit', {
-        args: [taskID],
-        formData: { ...rest, lastEditedDate: new Date().toISOString().slice(0, 19).replace('T', ' ') },
-      })
+      client.api('task', 'edit', { args: [taskID], formData: { ...rest } })
   );
 
   tool(
