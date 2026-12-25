@@ -85,6 +85,17 @@
   th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
   th { background: var(--card); }
 
+  /* copy code blocks */
+  .codebox { position: relative; margin: 10px 0; }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    background: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px;
+    padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  .copy-btn:hover { background: #30363d; color: #fff; }
+  .copy-btn.ok { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .codebox pre { margin: 0; }
+
   footer { padding: 40px 0 60px; text-align: center; color: var(--muted); font-size: 14px; }
   footer a { margin: 0 8px; }
 </style>
@@ -188,6 +199,93 @@ zentao-mcp</pre>
     </div>
   </section>
 
+  <!-- copy to agent -->
+  <section id="copy">
+    <h2 class="sec-title">复制给 Agent 工具</h2>
+    <p style="color:var(--muted); margin-bottom:8px;">点"复制"拿到配置，直接粘贴到对应的 Agent 客户端即可接入（替换成你的禅道地址与账号）。</p>
+
+    <div class="grid cards2">
+      <div class="card">
+        <h3>opencode · 命令行</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-target="code-oc-cli">复制</button>
+          <pre id="code-oc-cli">opencode mcp add zentao --global \
+  --env ZENTAO_BASE_URL=https://zentao.example.com/pro \
+  --env ZENTAO_ACCOUNT=你的禅道账号 \
+  --env ZENTAO_PASSWORD=你的禅道密码 \
+  -- zentao-mcp</pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3>opencode · 配置文件</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-target="code-oc-json">复制</button>
+          <pre id="code-oc-json">{
+  "mcp": { "servers": { "zentao": {
+    "type": "local",
+    "command": ["npx", "-y", "-p", "zentao-pro9-mcp", "zentao-mcp"],
+    "environment": {
+      "ZENTAO_BASE_URL": "https://zentao.example.com/pro",
+      "ZENTAO_ACCOUNT": "你的禅道账号",
+      "ZENTAO_PASSWORD": "你的禅道密码"
+    }
+  } } }
+}</pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Claude Desktop</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-target="code-claude">复制</button>
+          <pre id="code-claude">{
+  "mcpServers": {
+    "zentao": {
+      "command": "npx",
+      "args": ["-y", "-p", "zentao-pro9-mcp", "zentao-mcp"],
+      "env": {
+        "ZENTAO_BASE_URL": "https://zentao.example.com/pro",
+        "ZENTAO_ACCOUNT": "你的禅道账号",
+        "ZENTAO_PASSWORD": "你的禅道密码"
+      }
+    }
+  }
+}</pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Cline / 其他 stdio 客户端</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-target="code-cline">复制</button>
+          <pre id="code-cline">{
+  "mcpServers": {
+    "zentao": {
+      "command": "npx",
+      "args": ["-y", "-p", "zentao-pro9-mcp", "zentao-mcp"],
+      "env": {
+        "ZENTAO_BASE_URL": "https://zentao.example.com/pro",
+        "ZENTAO_ACCOUNT": "你的禅道账号",
+        "ZENTAO_PASSWORD": "你的禅道密码"
+      }
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3>安装 & 验证</h3>
+      <div class="codebox">
+        <button class="copy-btn" data-target="code-install">复制</button>
+        <pre id="code-install"># 全局安装
+npm install -g zentao-pro9-mcp
+
+# 交互式验证登录（密码不回显）
+cd zentao-pro9-mcp && npm run login-test</pre>
+      </div>
+    </div>
+  </section>
+
   <!-- usage -->
   <section>
     <h2 class="sec-title">对 Agent 说人话</h2>
@@ -225,5 +323,36 @@ zentao-mcp</pre>
   </footer>
 
 </div>
+
+<script>
+// 一键复制代码块
+document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = document.getElementById(btn.getAttribute('data-target'));
+    var text = pre ? pre.textContent.trim() : '';
+    var done = function () {
+      btn.textContent = '已复制 ✓';
+      btn.classList.add('ok');
+      setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('ok'); }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  });
+});
+function fallback(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  done();
+}
+</script>
 </body>
 </html>
