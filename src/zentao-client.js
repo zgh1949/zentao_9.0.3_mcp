@@ -11,8 +11,42 @@
  */
 
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const md5 = (s) => crypto.createHash('md5').update(String(s), 'utf8').digest('hex');
+
+const MIME_BY_EXT = {
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
+  '.webp': 'image/webp', '.bmp': 'image/bmp', '.svg': 'image/svg+xml', '.txt': 'text/plain',
+  '.pdf': 'application/pdf', '.zip': 'application/zip', '.doc': 'application/msword',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.xls': 'application/vnd.ms-excel', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.csv': 'text/csv', '.md': 'text/markdown',
+};
+
+/**
+ * 把"本地文件路径"或 "data:image/png;base64,..." 转成可上传的 {blob, filename}。
+ * @param {string} ref
+ * @returns {Promise<{blob: Blob, filename: string}>}
+ */
+export async function fileToBlob(ref) {
+  const s = String(ref || '');
+  if (s.startsWith('data:')) {
+    const m = /^data:([^;,]+)?(;base64)?,(.*)$/s.exec(s);
+    if (!m) throw new ZentaoError('data URI 格式无效');
+    const mime = m[1] || 'application/octet-stream';
+    const bytes = m[2] ? Buffer.from(m[3], 'base64') : Buffer.from(decodeURIComponent(m[3]), 'utf8');
+    const ext = '.' + (mime.split('/')[1] || 'bin').split('+')[0];
+    return { blob: new Blob([bytes], { type: mime }), filename: 'upload' + ext };
+  }
+  const p = path.resolve(s);
+  if (!fs.existsSync(p)) throw new ZentaoError(`文件不存在：${s}`);
+  const data = fs.readFileSync(p);
+  const ext = path.extname(p).toLowerCase();
+  const mime = MIME_BY_EXT[ext] || 'application/octet-stream';
+  return { blob: new Blob([data], { type: mime }), filename: path.basename(p) };
+}
 
 export class ZentaoError extends Error {
   constructor(message, opts = {}) {
@@ -183,25 +217,40 @@ export class ZentaoClient {
     await this.ensureLogin();
     const args = opts.args || [];
     const formData = opts.formData || null;
-    const verb = (opts.method || (formData ? 'POST' : 'GET')).toUpperCase();
+    const files = opts.files || null;
+    const verb = (opts.method || (formData || (files && files.length) ? 'POST' : 'GET')).toUpperCase();
     const path = this._pathInfo(module, method, args);
-    return this._request(path, verb, formData);
+    return this._request(path, verb, formData, files);
   }
 
-  async _request(path, method, formData, isRetry = false) {
+  async _request(path, method, formData, files = null, isRetry = false) {
     const url = `${this.baseUrl}/${path}`;
     const options = { method };
-    if (formData) {
-      const body = new URLSearchParams();
-      for (const [k, v] of Object.entries(formData)) {
-        if (Array.isArray(v)) {
-          for (const item of v) if (item !== undefined && item !== null && item !== '') body.append(k, String(item));
-        } else if (v !== undefined && v !== null && v !== '') {
-          body.append(k, String(v));
+    if (formData || (files && files.length)) {
+      if (files && files.length) {
+        // 附件上传：multipart/form-data（fetch 自动设置 boundary）
+        const fd = new FormData();
+        for (const [k, v] of Object.entries(formData || {})) {
+          if (Array.isArray(v)) {
+            for (const item of v) if (item !== undefined && item !== null && item !== '') fd.append(k, String(item));
+          } else if (v !== undefined && v !== null && v !== '') {
+            fd.append(k, String(v));
+          }
         }
+        for (const f of files) fd.append('files', f.blob, f.filename);
+        options.body = fd;
+      } else {
+        const body = new URLSearchParams();
+        for (const [k, v] of Object.entries(formData || {})) {
+          if (Array.isArray(v)) {
+            for (const item of v) if (item !== undefined && item !== null && item !== '') body.append(k, String(item));
+          } else if (v !== undefined && v !== null && v !== '') {
+            body.append(k, String(v));
+          }
+        }
+        options.body = body.toString();
+        options.headers = { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' };
       }
-      options.body = body.toString();
-      options.headers = { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' };
     }
 
     const res = await this._fetch(url, options);
@@ -214,7 +263,7 @@ export class ZentaoClient {
       if (!isRetry && !this.sessionMode) {
         this.loggedIn = false;
         await this.ensureLogin();
-        return this._request(path, method, formData, true);
+        return this._request(path, method, formData, files, true);
       }
       throw new ZentaoError(
         '禅道会话已失效：请更新 ZENTAO_SESSION_ID（或确认账号密码仍有效）',
@@ -237,7 +286,7 @@ export class ZentaoClient {
       if (!isRetry && !this.sessionMode) {
         this.loggedIn = false;
         await this.ensureLogin();
-        return this._request(path, method, formData, true);
+        return this._request(path, method, formData, files, true);
       }
       throw new ZentaoError(
         '禅道会话已失效：请更新 ZENTAO_SESSION_ID（或确保账号密码仍有效）',

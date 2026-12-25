@@ -15,10 +15,22 @@
  */
 
 import { z } from 'zod';
+import { fileToBlob } from './zentao-client.js';
 
 const T = (result) => ({ content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] });
 
 const numberId = (label) => z.coerce.number({ description: `${label} ID` }).int().positive();
+
+const filesSchema = z.array(z.string()).optional()
+  .describe('附件（本地文件路径或 data:image/...;base64,... URI），随本次操作上传到禅道');
+
+/** 把 files 参数（路径或 data URI）解析为可上传的 blob 列表 */
+async function resolveFiles(files) {
+  if (!files || !files.length) return null;
+  const out = [];
+  for (const ref of files) out.push(await fileToBlob(ref));
+  return out;
+}
 
 /**
  * Register every tool on the given MCP server.
@@ -173,9 +185,10 @@ export function registerTools(server, client) {
       keywords: z.string().optional().describe('关键词'),
       os: z.string().optional().describe('操作系统'),
       browser: z.string().optional().describe('浏览器'),
+      files: filesSchema,
     },
     async (args) => {
-      const { productID, openedBuild, ...rest } = args;
+      const { productID, openedBuild, files, ...rest } = args;
       const formData = {
         product: productID,
         ...rest,
@@ -183,7 +196,7 @@ export function registerTools(server, client) {
         'openedBuild[]': Array.isArray(openedBuild) ? openedBuild : [openedBuild || 'trunk'],
         status: 'active',
       };
-      return client.api('bug', 'create', { args: [productID], formData });
+      return client.api('bug', 'create', { args: [productID], formData, files: await resolveFiles(files) });
     }
   );
 
@@ -207,8 +220,9 @@ export function registerTools(server, client) {
       keywords: z.string().optional(),
       os: z.string().optional(),
       browser: z.string().optional(),
+      files: filesSchema,
     },
-    async ({ bugID, ...changes }) => {
+    async ({ bugID, files, ...changes }) => {
       const cur = await client.api('bug', 'view', { args: [bugID] });
       const b = cur.bug;
       const formData = {
@@ -230,7 +244,7 @@ export function registerTools(server, client) {
         'openedBuild[]': String(b.openedBuild || 'trunk').split(',').filter(Boolean),
         ...(changes.comment ? { comment: changes.comment } : {}),
       };
-      return client.api('bug', 'edit', { args: [bugID], formData });
+      return client.api('bug', 'edit', { args: [bugID], formData, files: await resolveFiles(files) });
     }
   );
 
@@ -244,11 +258,13 @@ export function registerTools(server, client) {
       assignedTo: z.string().optional().describe('解决后指派给（默认当前账号）'),
       comment: z.string().optional().describe('解决备注'),
       resolvedDate: z.string().optional().describe('解决日期 YYYY-MM-DD，默认今天'),
+      files: filesSchema,
     },
-    async ({ bugID, ...rest }) =>
+    async ({ bugID, files, ...rest }) =>
       client.api('bug', 'resolve', {
         args: [bugID],
         formData: { ...rest, status: 'resolved', resolvedDate: rest.resolvedDate ?? new Date().toISOString().slice(0, 10) },
+        files: await resolveFiles(files),
       })
   );
 
@@ -259,11 +275,13 @@ export function registerTools(server, client) {
       bugID: numberId('Bug'),
       assignedTo: z.string().optional().describe('重新指派给'),
       comment: z.string().optional().describe('激活备注'),
+      files: filesSchema,
     },
-    async ({ bugID, assignedTo, comment }) =>
+    async ({ bugID, assignedTo, comment, files }) =>
       client.api('bug', 'activate', {
         args: [bugID],
         formData: { assignedTo, comment, status: 'active' },
+        files: await resolveFiles(files),
       })
   );
 
@@ -273,9 +291,10 @@ export function registerTools(server, client) {
     {
       bugID: numberId('Bug'),
       comment: z.string().optional().describe('关闭备注'),
+      files: filesSchema,
     },
-    async ({ bugID, comment }) =>
-      client.api('bug', 'close', { args: [bugID], formData: { comment, status: 'closed' } })
+    async ({ bugID, comment, files }) =>
+      client.api('bug', 'close', { args: [bugID], formData: { comment, status: 'closed' }, files: await resolveFiles(files) })
   );
 
   tool(
@@ -285,9 +304,10 @@ export function registerTools(server, client) {
       bugID: numberId('Bug'),
       assignedTo: z.string().min(1).describe('转派给（禅道账号）'),
       comment: z.string().optional().describe('转派备注'),
+      files: filesSchema,
     },
-    async ({ bugID, assignedTo, comment }) =>
-      client.api('bug', 'assignTo', { args: [bugID], formData: { assignedTo, comment } })
+    async ({ bugID, assignedTo, comment, files }) =>
+      client.api('bug', 'assignTo', { args: [bugID], formData: { assignedTo, comment }, files: await resolveFiles(files) })
   );
 
   // ------------------------------------------------------------ task write
@@ -307,11 +327,13 @@ export function registerTools(server, client) {
       deadline: z.string().optional().describe('截止日期 YYYY-MM-DD'),
       mailto: z.array(z.string()).optional().describe('抄送账号列表'),
       after: z.string().optional().describe('完成后动作，默认空'),
+      files: filesSchema,
     },
-    async ({ projectID, mailto, ...rest }) =>
+    async ({ projectID, mailto, files, ...rest }) =>
       client.api('task', 'create', {
         args: [projectID],
         formData: { project: projectID, ...rest, 'mailto[]': mailto ?? [], status: 'wait' },
+        files: await resolveFiles(files),
       })
   );
 
@@ -333,8 +355,9 @@ export function registerTools(server, client) {
       consumed: z.coerce.number().optional().describe('已消耗工时'),
       estStarted: z.string().optional(),
       deadline: z.string().optional(),
+      files: filesSchema,
     },
-    async ({ taskID, ...changes }) => {
+    async ({ taskID, files, ...changes }) => {
       const cur = await client.api('task', 'view', { args: [taskID] });
       const t = cur.task;
       const formData = {
@@ -353,7 +376,7 @@ export function registerTools(server, client) {
         deadline: changes.deadline ?? t.deadline,
         ...(changes.comment ? { comment: changes.comment } : {}),
       };
-      return client.api('task', 'edit', { args: [taskID], formData });
+      return client.api('task', 'edit', { args: [taskID], formData, files: await resolveFiles(files) });
     }
   );
 
@@ -366,11 +389,13 @@ export function registerTools(server, client) {
       consumed: z.coerce.number().optional().describe('开始前已消耗工时'),
       left: z.coerce.number().optional().describe('剩余工时'),
       comment: z.string().optional().describe('备注'),
+      files: filesSchema,
     },
-    async ({ taskID, realStarted, ...rest }) =>
+    async ({ taskID, realStarted, files, ...rest }) =>
       client.api('task', 'start', {
         args: [taskID],
         formData: { ...rest, realStarted: realStarted ?? new Date().toISOString().slice(0, 10), status: 'doing' },
+        files: await resolveFiles(files),
       })
   );
 
@@ -385,11 +410,13 @@ export function registerTools(server, client) {
       assignedTo: z.string().optional().describe('完成后指派给'),
       finishedDate: z.string().optional().describe('完成日期 YYYY-MM-DD，默认今天'),
       comment: z.string().optional().describe('完成备注'),
+      files: filesSchema,
     },
-    async ({ taskID, ...rest }) =>
+    async ({ taskID, files, ...rest }) =>
       client.api('task', 'finish', {
         args: [taskID],
         formData: { ...rest, finishedDate: rest.finishedDate ?? new Date().toISOString().slice(0, 10), status: 'done' },
+        files: await resolveFiles(files),
       })
   );
 
@@ -401,10 +428,11 @@ export function registerTools(server, client) {
       taskID: numberId('任务'),
       assignedTo: z.string().min(1).describe('转派给（禅道账号）'),
       comment: z.string().optional().describe('转派备注'),
+      files: filesSchema,
     },
-    async ({ projectID, taskID, assignedTo, comment }) =>
+    async ({ projectID, taskID, assignedTo, comment, files }) =>
       // task::assignTo($projectID, $taskID)
-      client.api('task', 'assignTo', { args: [projectID, taskID], formData: { assignedTo, comment } })
+      client.api('task', 'assignTo', { args: [projectID, taskID], formData: { assignedTo, comment }, files: await resolveFiles(files) })
   );
 
   // ------------------------------------------------------------- raw access
