@@ -195,6 +195,19 @@ export class ZentaoClient {
 
     // A locate to user-deny means the account lacks permission for that action.
     const located = parsed.data && typeof parsed.data === 'object' ? parsed.data.locate : undefined;
+    // A locate pointing to user-login means the session expired (server asks to re-login).
+    if (typeof located === 'string' && LOGIN_RE.test(located)) {
+      if (!isRetry && !this.sessionMode) {
+        this.loggedIn = false;
+        await this.ensureLogin();
+        return this._request(path, method, formData, true);
+      }
+      throw new ZentaoError(
+        '禅道会话已失效：请更新 ZENTAO_SESSION_ID（或确保账号密码仍有效）',
+        { locate: located, httpStatus: res.status }
+      );
+    }
+    // A locate to user-deny means the account lacks permission for that action.
     if (typeof located === 'string' && /user-deny/i.test(located)) {
       throw new ZentaoError(`权限不足：禅道拒绝了 ${path}（当前账号无此权限）`, { locate: located });
     }
