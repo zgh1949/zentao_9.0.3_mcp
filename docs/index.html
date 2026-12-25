@@ -8,11 +8,11 @@
 <style>
 :root{
   --atlas-blue:#083e78; --atlas-paper:#f3f1de; --atlas-ink:#082b55; --atlas-wash:#a5d2e1; --atlas-veil:#d6e9e8;
-  --font-serif:Georgia,'Times New Roman','Songti SC',SimSun,serif;
+  --font-round:'Varela Round','Nunito','Quicksand','Segoe UI','Microsoft YaHei',sans-serif;
   --font-mono:'Courier New',ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--atlas-paper);color:var(--atlas-ink);font-family:var(--font-serif);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:var(--atlas-paper);color:var(--atlas-ink);font-family:var(--font-round);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--atlas-blue);text-decoration:underline;text-underline-offset:4px}
 a:hover{color:var(--atlas-ink)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -28,9 +28,9 @@ a:hover{color:var(--atlas-ink)}
 .hero canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.5;pointer-events:none}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .badge{border:1px solid var(--atlas-wash);border-radius:0;padding:4px 12px;font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-paper)}
-h1{font:400 64px/1 var(--font-serif);letter-spacing:-.02em;margin-bottom:20px;word-break:break-word}
+h1{font:400 64px/1 var(--font-round);letter-spacing:-.02em;margin-bottom:20px;word-break:break-word}
 @media(max-width:900px){h1{font-size:40px}}
-.hero p{font:400 18px/1.6 var(--font-serif);color:var(--atlas-paper);max-width:640px;margin-bottom:32px}
+.hero p{font:400 18px/1.6 var(--font-round);color:var(--atlas-paper);max-width:640px;margin-bottom:32px}
 .hero-note{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-wash);margin-bottom:16px}
 .controls{display:flex;gap:12px;flex-wrap:wrap}
 .btn{border:1px solid;border-radius:0;min-height:44px;padding:0 20px;font:400 14px/1.5 var(--font-mono);cursor:pointer;transition:background-color .15s,color .15s}
@@ -43,23 +43,23 @@ h1{font:400 64px/1 var(--font-serif);letter-spacing:-.02em;margin-bottom:20px;wo
 /* 纸面内容 */
 .sec{padding:64px 0;border-bottom:1px solid var(--atlas-blue)}
 .sec:last-of-type{border-bottom:none}
-.sec-title{font:400 36px/1.2 var(--font-serif);margin-bottom:12px}
+.sec-title{font:400 36px/1.2 var(--font-round);margin-bottom:12px}
 .sec-note{font:400 14px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-blue);margin-bottom:32px}
 
 /* 特性卡片 */
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .feat{border:1px solid var(--atlas-blue);border-radius:0;padding:20px}
-.feat h3{font:400 28px/1.2 var(--font-serif);margin-bottom:8px}
-.feat p{font:400 16px/1.6 var(--font-serif)}
+.feat h3{font:400 28px/1.2 var(--font-round);margin-bottom:8px}
+.feat p{font:400 16px/1.6 var(--font-round)}
 
 /* 工具（注册表式行） */
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0}
 .tool{padding:12px 0;border-bottom:1px solid var(--atlas-blue);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .tool-name{font:400 14px/1.5 var(--font-mono)}
-.tool-desc{font:400 16px/1.6 var(--font-serif);color:var(--atlas-blue)}
+.tool-desc{font:400 16px/1.6 var(--font-round);color:var(--atlas-blue)}
 
 /* 表格 */
-table{width:100%;border-collapse:collapse;font-family:var(--font-serif)}
+table{width:100%;border-collapse:collapse;font-family:var(--font-round)}
 th,td{text-align:left;padding:12px;border-bottom:1px solid var(--atlas-blue)}
 th{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-blue)}
 code{font:400 14px/1.5 var(--font-mono)}
@@ -67,13 +67,13 @@ code{font:400 14px/1.5 var(--font-mono)}
 /* FAQ */
 .faqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .faq{border:1px solid var(--atlas-blue);border-radius:0;padding:20px}
-.faq h3{font:400 28px/1.2 var(--font-serif);margin-bottom:8px}
-.faq p{font:400 16px/1.6 var(--font-serif)}
+.faq h3{font:400 28px/1.2 var(--font-round);margin-bottom:8px}
+.faq p{font:400 16px/1.6 var(--font-round)}
 
 /* 页脚 */
 footer{padding:48px 0 64px;border-top:1px solid var(--atlas-blue)}
 .foot-ann{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 14px/1.5 var(--font-mono);color:var(--atlas-blue);margin-bottom:24px}
-.foot-links{font-family:var(--font-serif);font-size:16px}
+.foot-links{font-family:var(--font-round);font-size:16px}
 .foot-links a{margin-right:16px}
 .ref{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-blue);margin-top:8px}
 
