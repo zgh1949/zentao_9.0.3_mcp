@@ -8,7 +8,7 @@
 <style>
 :root{
   --atlas-blue:#083e78; --atlas-paper:#f3f1de; --atlas-ink:#082b55; --atlas-wash:#a5d2e1; --atlas-veil:#d6e9e8;
-  --font-round:'Varela Round','Nunito','Quicksand','Segoe UI','Microsoft YaHei',sans-serif;
+  --font-round:'Arial Rounded MT Bold','Varela Round','Nunito','Quicksand','Segoe UI','Microsoft YaHei',sans-serif;
   --font-mono:'Courier New',ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -19,21 +19,21 @@ a:hover{color:var(--atlas-ink)}
 
 /* 顶部导航 */
 .nav{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--atlas-blue);flex-wrap:wrap}
-.nav-mark{font:400 14px/1.5 var(--font-mono);letter-spacing:.1em}
-.nav-right{font:400 14px/1.5 var(--font-mono)}
+.nav-mark{font:400 14px/1.5 var(--font-round);letter-spacing:.1em}
+.nav-right{font:400 14px/1.5 var(--font-round)}
 
 /* 深蓝图版区（Hero） */
 .hero{position:relative;background:var(--atlas-blue);color:var(--atlas-paper);margin:24px 0 0;padding:72px 0 64px;overflow:hidden}
 .hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px}
 .hero canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.5;pointer-events:none}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.badge{border:1px solid var(--atlas-wash);border-radius:0;padding:4px 12px;font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-paper)}
+.badge{border:1px solid var(--atlas-wash);border-radius:0;padding:4px 12px;font:400 12px/1.5 var(--font-round);letter-spacing:.1em;color:var(--atlas-paper)}
 h1{font:400 64px/1 var(--font-round);letter-spacing:-.02em;margin-bottom:20px;word-break:break-word}
 @media(max-width:900px){h1{font-size:40px}}
 .hero p{font:400 18px/1.6 var(--font-round);color:var(--atlas-paper);max-width:640px;margin-bottom:32px}
-.hero-note{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-wash);margin-bottom:16px}
+.hero-note{font:400 12px/1.5 var(--font-round);letter-spacing:.1em;color:var(--atlas-wash);margin-bottom:16px}
 .controls{display:flex;gap:12px;flex-wrap:wrap}
-.btn{border:1px solid;border-radius:0;min-height:44px;padding:0 20px;font:400 14px/1.5 var(--font-mono);cursor:pointer;transition:background-color .15s,color .15s}
+.btn{border:1px solid;border-radius:0;min-height:44px;padding:0 20px;font:400 14px/1.5 var(--font-round);cursor:pointer;transition:background-color .15s,color .15s}
 .btn:focus-visible{outline:2px solid var(--atlas-ink);outline-offset:4px}
 .btn-copy{background:var(--atlas-paper);color:var(--atlas-ink);border-color:var(--atlas-paper)}
 .btn-copy:hover{background:var(--atlas-veil)}
@@ -44,7 +44,7 @@ h1{font:400 64px/1 var(--font-round);letter-spacing:-.02em;margin-bottom:20px;wo
 .sec{padding:64px 0;border-bottom:1px solid var(--atlas-blue)}
 .sec:last-of-type{border-bottom:none}
 .sec-title{font:400 36px/1.2 var(--font-round);margin-bottom:12px}
-.sec-note{font:400 14px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-blue);margin-bottom:32px}
+.sec-note{font:400 14px/1.5 var(--font-round);letter-spacing:.1em;color:var(--atlas-blue);margin-bottom:32px}
 
 /* 特性卡片 */
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
@@ -72,12 +72,12 @@ code{font:400 14px/1.5 var(--font-mono)}
 
 /* 页脚 */
 footer{padding:48px 0 64px;border-top:1px solid var(--atlas-blue)}
-.foot-ann{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 14px/1.5 var(--font-mono);color:var(--atlas-blue);margin-bottom:24px}
+.foot-ann{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 14px/1.5 var(--font-round);color:var(--atlas-blue);margin-bottom:24px}
 .foot-links{font-family:var(--font-round);font-size:16px}
 .foot-links a{margin-right:16px}
-.ref{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-blue);margin-top:8px}
+.ref{font:400 12px/1.5 var(--font-round);letter-spacing:.1em;color:var(--atlas-blue);margin-top:8px}
 
-#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--atlas-ink);color:var(--atlas-paper);padding:12px 22px;font:400 14px/1.5 var(--font-mono);opacity:0;pointer-events:none;transition:opacity .25s;z-index:200;max-width:82%}
+#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--atlas-ink);color:var(--atlas-paper);padding:12px 22px;font:400 14px/1.5 var(--font-round);opacity:0;pointer-events:none;transition:opacity .25s;z-index:200;max-width:82%}
 #toast.show{opacity:1}
 #copy-source{display:none}
 .nosupport{display:none;padding:24px;border:1px solid var(--atlas-blue);color:var(--atlas-ink)}
