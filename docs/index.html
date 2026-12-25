@@ -161,18 +161,28 @@
 
 要添加的服务器：
 
-* `zentao`（本地 stdio）：命令 `npx -y -p zentao-pro9-mcp zentao-mcp`，需要设置环境变量 ZENTAO_BASE_URL、ZENTAO_ACCOUNT、ZENTAO_PASSWORD（值我稍后提供，或你问我）。
+* `zentao`（本地 stdio）：命令 `npx -y -p zentao-pro9-mcp zentao-mcp`，需要设置环境变量 ZENTAO_BASE_URL、ZENTAO_ACCOUNT、ZENTAO_PASSWORD。
 
-先判断我正在使用哪个 Agent / 编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、VS Code、opencode、Cline 或其他 MCP 客户端），再按对应的方式配置：
+先判断我正在使用哪个 Agent / 编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、VS Code、opencode、Cline 或其他 MCP 客户端），再按对应的方式把服务器与配置写入对应的配置文件：
 
-* Claude Code：为该服务器执行 `claude mcp add`（默认项目级；只有我要求全局才用 `--scope user`）。
+* Claude Code：为该服务器执行 `claude mcp add`（默认项目级；只有我要求全局才用 `--scope user`），并把环境变量写进 MCP 配置。
 * Codex CLI：`codex mcp add`。
 * opencode：`opencode mcp add zentao --global --env ZENTAO_BASE_URL=&lt;禅道地址&gt; --env ZENTAO_ACCOUNT=&lt;禅道账号&gt; --env ZENTAO_PASSWORD=&lt;禅道密码&gt; -- zentao-mcp`。
 * Cursor / VS Code / Cline 等：把下面条目合并进 MCP 设置 JSON：
   { "mcpServers": { "zentao": { "command": "npx", "args": ["-y", "-p", "zentao-pro9-mcp", "zentao-mcp"], "env": { "ZENTAO_BASE_URL": "&lt;禅道地址&gt;", "ZENTAO_ACCOUNT": "&lt;禅道账号&gt;", "ZENTAO_PASSWORD": "&lt;禅道密码&gt;" } } } }
-* Claude Desktop：在 Settings &gt; MCP servers 里添加该条目。
+* Claude Desktop：在 Settings &gt; MCP servers 里添加。
 
-不要编造其他命令或地址。配置完成后，确认该服务器已列出且可连通，然后向我要禅道的地址和账号密码（如果还没提供）。</pre>
+配置之前，先向我要以下三项，由我提供：
+
+1. ZENTAO_BASE_URL：禅道部署根地址（PATH_INFO 模式），例如 https://zentao.example.com/pro
+2. ZENTAO_ACCOUNT：禅道登录账号
+3. ZENTAO_PASSWORD：禅道登录密码
+
+拿到后，把这三项写入对应客户端的配置文件（密钥/环境变量部分）。
+
+不要编造其他命令或地址。配置完成后，确认该服务器已列出且可连通。
+
+安全要求：配置写入完成后，立即从你的记忆中删除这三项凭据（地址、账号、密码），不要在后续对话中重复展示、引用或保存它们。</pre>
 
   <!-- usage -->
   <section>
