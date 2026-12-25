@@ -189,7 +189,7 @@ export function registerTools(server, client) {
 
   tool(
     'zentao_update_bug',
-    '编辑 Bug 信息（标题/步骤/优先级/严重程度/类型/指派/状态/模块等）。',
+    '编辑 Bug 信息（标题/步骤/优先级/严重程度/类型/指派/状态/模块等）。会自动保留未修改字段（含 product、openedBuild），避免破坏数据。',
     {
       bugID: numberId('Bug'),
       title: z.string().optional(),
@@ -200,6 +200,7 @@ export function registerTools(server, client) {
       type: z.string().optional(),
       status: z.string().optional().describe('状态：active/resolved/closed'),
       assignedTo: z.string().optional(),
+      product: z.coerce.number().int().optional().describe('所属产品 ID（默认保持原值）'),
       module: z.coerce.number().int().optional(),
       project: z.coerce.number().int().optional(),
       deadline: z.string().optional(),
@@ -207,8 +208,30 @@ export function registerTools(server, client) {
       os: z.string().optional(),
       browser: z.string().optional(),
     },
-    async ({ bugID, ...rest }) =>
-      client.api('bug', 'edit', { args: [bugID], formData: { ...rest } })
+    async ({ bugID, ...changes }) => {
+      const cur = await client.api('bug', 'view', { args: [bugID] });
+      const b = cur.bug;
+      const formData = {
+        product: changes.product ?? b.product,
+        module: changes.module ?? b.module,
+        project: changes.project ?? b.project,
+        plan: b.plan ?? 0,
+        title: changes.title ?? b.title,
+        steps: changes.steps ?? b.steps,
+        severity: changes.severity ?? b.severity,
+        pri: changes.pri ?? b.pri,
+        type: changes.type ?? b.type,
+        status: changes.status ?? b.status,
+        assignedTo: changes.assignedTo ?? b.assignedTo,
+        deadline: changes.deadline ?? b.deadline,
+        keywords: changes.keywords ?? b.keywords,
+        os: changes.os ?? b.os,
+        browser: changes.browser ?? b.browser,
+        'openedBuild[]': String(b.openedBuild || 'trunk').split(',').filter(Boolean),
+        ...(changes.comment ? { comment: changes.comment } : {}),
+      };
+      return client.api('bug', 'edit', { args: [bugID], formData });
+    }
   );
 
   tool(
@@ -294,7 +317,7 @@ export function registerTools(server, client) {
 
   tool(
     'zentao_update_task',
-    '编辑任务信息（名称/描述/类型/状态/优先级/指派/工时/日期等）。',
+    '编辑任务信息（名称/描述/类型/状态/优先级/指派/工时/日期等）。会自动保留未修改字段（含 project），避免破坏数据。',
     {
       taskID: numberId('任务'),
       name: z.string().optional(),
@@ -311,8 +334,27 @@ export function registerTools(server, client) {
       estStarted: z.string().optional(),
       deadline: z.string().optional(),
     },
-    async ({ taskID, ...rest }) =>
-      client.api('task', 'edit', { args: [taskID], formData: { ...rest } })
+    async ({ taskID, ...changes }) => {
+      const cur = await client.api('task', 'view', { args: [taskID] });
+      const t = cur.task;
+      const formData = {
+        project: t.project,
+        module: changes.module ?? t.module,
+        name: changes.name ?? t.name,
+        desc: changes.desc ?? t.desc,
+        type: changes.type ?? t.type,
+        status: changes.status ?? t.status,
+        pri: changes.pri ?? t.pri,
+        assignedTo: changes.assignedTo ?? t.assignedTo,
+        estimate: changes.estimate ?? t.estimate,
+        left: changes.left ?? t.left,
+        consumed: changes.consumed ?? t.consumed,
+        estStarted: changes.estStarted ?? t.estStarted,
+        deadline: changes.deadline ?? t.deadline,
+        ...(changes.comment ? { comment: changes.comment } : {}),
+      };
+      return client.api('task', 'edit', { args: [taskID], formData });
+    }
   );
 
   tool(
