@@ -1,6 +1,6 @@
 {
   "name": "zentao-pro9-mcp",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "MCP (Model Context Protocol) server for privately deployed ZenTao Pro 9.x (禅道专业版老版本). Uses the legacy zentaoPHP JSON API (.json pages + login session).",
   "type": "module",
   "main": "src/index.js",
