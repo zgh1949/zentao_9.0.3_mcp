@@ -90,7 +90,7 @@ body.no-canvas .nosupport{display:block}
       <canvas id="specimen" aria-hidden="true"></canvas>
       <div class="hero-inner">
         <div class="badges">
-          <span class="badge">v0.1.4</span>
+          <span class="badge">v0.1.5</span>
           <span class="badge">MIT</span>
           <span class="badge">NODE ≥ 18</span>
           <span class="badge">MCP STDIO</span>
@@ -111,6 +111,7 @@ body.no-canvas .nosupport{display:block}
       <div class="feats">
         <div class="feat"><h3>兼容老版本禅道</h3><p>面向开源版 RESTful API（16.5+）出现之前的 9.x / Pro 老版本，基于 zentaoPHP 的 PATH_INFO JSON 接口，无需升级禅道。</p></div>
         <div class="feat"><h3>26 个工具 · 读写全通</h3><p>Bug / 任务 / 需求 / 产品 / 项目，创建、编辑、解决、激活、关闭、转派一应俱全，按 9.0.3 真实表单字段实测打通。</p></div>
+        <div class="feat"><h3>🖼 支持图片附件</h3><p>创建、编辑、解决、关闭 Bug 或任务时可附带截图（本地路径或 base64），随操作一并上传到禅道。</p></div>
         <div class="feat"><h3>账号密码 · 自动续期</h3><p>用禅道账号密码登录，会话自动续期、永不过期；支持 opencode / Claude Desktop / Cline 等常见 MCP 客户端。</p></div>
         <div class="feat"><h3>Windows 友好</h3><p>npm 全局安装 + 命令行直接运行，已处理 Windows 下 npx 失效与 PATH_INFO 位置参数等兼容问题。</p></div>
         <div class="feat"><h3>防数据损坏</h3><p>编辑操作自动保留 product / project / openedBuild 等关键字段，避免"编辑一次把产品归零"的数据事故。</p></div>
@@ -153,6 +154,7 @@ body.no-canvas .nosupport{display:block}
         <tr><td><code>zentao_raw_get</code></td><td>调用任意禅道 GET 接口（未预置的查询）</td></tr>
         <tr><td><code>zentao_raw_post</code></td><td>调用任意禅道 POST 接口（未预置的操作）</td></tr>
       </table>
+      <p class="sec-note" style="margin-top:16px">写操作均支持 files 附件（本地文件路径或 data URI），随操作上传到禅道。</p>
     </section>
 
     <!-- 用法 -->
