@@ -24,41 +24,32 @@ a:hover{color:var(--atlas-ink)}
 
 /* 深蓝图版区（Hero） */
 .hero{position:relative;background:var(--atlas-blue);color:var(--atlas-paper);margin:24px 0 0;padding:72px 0 64px;overflow:hidden}
-.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px;text-align:center}
 .hero canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.5;pointer-events:none}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
 .badge{border:1px solid var(--atlas-wash);border-radius:0;padding:4px 12px;font:400 12px/1.5 var(--font-round);letter-spacing:.1em;color:var(--atlas-paper)}
 h1{font:400 64px/1 var(--font-round);letter-spacing:-.02em;margin-bottom:20px;word-break:break-word}
 @media(max-width:900px){h1{font-size:40px}}
-.hero p{font:400 18px/1.6 var(--font-round);color:var(--atlas-paper);max-width:640px;margin-bottom:32px}
-.hero-note{font:400 12px/1.5 var(--font-round);letter-spacing:.1em;color:var(--atlas-wash);margin-bottom:16px}
-.controls{display:flex;gap:12px;flex-wrap:wrap}
+.hero p{font:400 18px/1.6 var(--font-round);color:var(--atlas-paper);max-width:640px;margin:0 auto 32px}
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .btn{border:1px solid;border-radius:0;min-height:44px;padding:0 20px;font:400 14px/1.5 var(--font-round);cursor:pointer;transition:background-color .15s,color .15s}
 .btn:focus-visible{outline:2px solid var(--atlas-ink);outline-offset:4px}
 .btn-copy{background:var(--atlas-paper);color:var(--atlas-ink);border-color:var(--atlas-paper)}
 .btn-copy:hover{background:var(--atlas-veil)}
 .btn-ghost{background:transparent;color:var(--atlas-paper);border-color:var(--atlas-wash)}
 .btn-ghost:hover{background:var(--atlas-veil);color:var(--atlas-ink)}
-
 /* 纸面内容 */
 .sec{padding:64px 0;border-bottom:1px solid var(--atlas-blue)}
 .sec:last-of-type{border-bottom:none}
 .sec-title{font:400 36px/1.2 var(--font-round);margin-bottom:12px}
 .sec-note{font:400 14px/1.5 var(--font-round);letter-spacing:.1em;color:var(--atlas-blue);margin-bottom:32px}
-
 /* 特性卡片 */
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .feat{border:1px solid var(--atlas-blue);border-radius:0;padding:20px}
 .feat h3{font:400 28px/1.2 var(--font-round);margin-bottom:8px}
 .feat p{font:400 16px/1.6 var(--font-round)}
 
-/* 工具（注册表式行） */
-.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0}
-.tool{padding:12px 0;border-bottom:1px solid var(--atlas-blue);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.tool-name{font:400 14px/1.5 var(--font-mono)}
-.tool-desc{font:400 16px/1.6 var(--font-round);color:var(--atlas-blue)}
-
-/* 表格 */
+/* 工具表 */
 table{width:100%;border-collapse:collapse;font-family:var(--font-round)}
 th,td{text-align:left;padding:12px;border-bottom:1px solid var(--atlas-blue)}
 th{font:400 12px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--atlas-blue)}
@@ -106,9 +97,8 @@ body.no-canvas .nosupport{display:block}
         </div>
         <h1>zentao-pro9-mcp</h1>
         <p>把私有部署的<b>老版本禅道（ZenTao Pro 9.x）</b>接入 Agent / AI 客户端 —— 查询、创建、解决、关闭 Bug 与任务，26 个工具，读写全通。</p>
-        <p class="hero-note">PLATE 01 · CONTACT PRINT · 量化线场与蓝晒，皆由明暗译线。</p>
         <div class="controls">
-          <button class="btn btn-copy" id="connect-btn" type="button">连接 MCP 服务器</button>
+          <button class="btn btn-copy" id="connect-btn" type="button">在Agent中使用</button>
           <a class="btn btn-ghost" href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md" target="_blank" rel="noopener">安装文档</a>
         </div>
       </div>
@@ -132,16 +122,37 @@ body.no-canvas .nosupport{display:block}
     <section class="sec" id="tools">
       <h2 class="sec-title">工具清单</h2>
       <p class="sec-note">TOOLS · 26 个 MCP 工具</p>
-      <div class="tools">
-        <div class="tool"><span class="tool-desc">我的 Bug / 我的任务</span><span class="tool-name">zentao_my_bugs · zentao_my_tasks</span></div>
-        <div class="tool"><span class="tool-desc">产品</span><span class="tool-name">zentao_list_products · zentao_get_product · zentao_list_product_stories</span></div>
-        <div class="tool"><span class="tool-desc">需求 / 项目</span><span class="tool-name">zentao_get_story · zentao_list_projects · zentao_get_project</span></div>
-        <div class="tool"><span class="tool-desc">Bug 查询</span><span class="tool-name">zentao_get_bug · zentao_list_bugs</span></div>
-        <div class="tool"><span class="tool-desc">任务查询</span><span class="tool-name">zentao_get_task · zentao_list_tasks</span></div>
-        <div class="tool"><span class="tool-desc">Bug 写操作</span><span class="tool-name">zentao_create_bug · zentao_update_bug · zentao_resolve_bug · zentao_activate_bug · zentao_close_bug · zentao_assign_bug</span></div>
-        <div class="tool"><span class="tool-desc">任务写操作</span><span class="tool-name">zentao_create_task · zentao_update_task · zentao_start_task · zentao_finish_task · zentao_assign_task</span></div>
-        <div class="tool"><span class="tool-desc">通用接口</span><span class="tool-name">zentao_raw_get · zentao_raw_post</span></div>
-      </div>
+      <table>
+        <tr><th>查询 · 13</th><th>作用</th></tr>
+        <tr><td><code>zentao_whoami</code></td><td>查看当前登录账号与会话方式</td></tr>
+        <tr><td><code>zentao_my_bugs</code></td><td>我的 Bug：指派给我 / 我创建 / 我解决 / 我关闭 / 全部</td></tr>
+        <tr><td><code>zentao_my_tasks</code></td><td>我的任务：指派给我 / 我创建 / 我完成 / 我关闭等</td></tr>
+        <tr><td><code>zentao_list_products</code></td><td>列出全部产品</td></tr>
+        <tr><td><code>zentao_get_product</code></td><td>单个产品详情及其需求列表</td></tr>
+        <tr><td><code>zentao_list_product_stories</code></td><td>某产品下的需求清单</td></tr>
+        <tr><td><code>zentao_get_story</code></td><td>单个需求详情</td></tr>
+        <tr><td><code>zentao_list_projects</code></td><td>列出全部项目</td></tr>
+        <tr><td><code>zentao_get_project</code></td><td>单个项目详情</td></tr>
+        <tr><td><code>zentao_get_bug</code></td><td>Bug 详情（复现步骤、操作历史、指派人）</td></tr>
+        <tr><td><code>zentao_list_bugs</code></td><td>按产品浏览 Bug 列表（可过滤、排序）</td></tr>
+        <tr><td><code>zentao_get_task</code></td><td>任务详情（工时、描述、状态）</td></tr>
+        <tr><td><code>zentao_list_tasks</code></td><td>项目下的任务列表（按状态过滤）</td></tr>
+        <tr><th>写操作 · 11</th><th>作用</th></tr>
+        <tr><td><code>zentao_create_bug</code></td><td>创建 Bug</td></tr>
+        <tr><td><code>zentao_update_bug</code></td><td>编辑 Bug（自动保留关键字段，防数据损坏）</td></tr>
+        <tr><td><code>zentao_resolve_bug</code></td><td>解决 Bug（7 种方案）</td></tr>
+        <tr><td><code>zentao_activate_bug</code></td><td>重新激活 Bug</td></tr>
+        <tr><td><code>zentao_close_bug</code></td><td>关闭 Bug</td></tr>
+        <tr><td><code>zentao_assign_bug</code></td><td>转派 Bug 给其他人</td></tr>
+        <tr><td><code>zentao_create_task</code></td><td>创建任务</td></tr>
+        <tr><td><code>zentao_update_task</code></td><td>编辑任务（自动保留项目等字段）</td></tr>
+        <tr><td><code>zentao_start_task</code></td><td>开始任务（进入进行中）</td></tr>
+        <tr><td><code>zentao_finish_task</code></td><td>完成任务（登记工时）</td></tr>
+        <tr><td><code>zentao_assign_task</code></td><td>转派任务给其他人</td></tr>
+        <tr><th>通用 · 2</th><th>作用</th></tr>
+        <tr><td><code>zentao_raw_get</code></td><td>调用任意禅道 GET 接口（未预置的查询）</td></tr>
+        <tr><td><code>zentao_raw_post</code></td><td>调用任意禅道 POST 接口（未预置的操作）</td></tr>
+      </table>
     </section>
 
     <!-- 用法 -->
@@ -171,16 +182,11 @@ body.no-canvas .nosupport{display:block}
   </main>
 
   <footer>
-    <div class="foot-ann">
-      <span>让标本挡住光，留下枝端的纸白与枝间的普鲁士蓝。</span>
-      <span>图版 · 题签 · 记录，绑定同一编号。</span>
-    </div>
     <div class="foot-links">
       <a href="https://github.com/zgh1949/zentao_9.0.3_mcp">GitHub</a>
       <a href="https://www.npmjs.com/package/zentao-pro9-mcp">npm</a>
       <a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">安装文档</a>
     </div>
-    <p class="ref">原创数字习作，非馆藏扫描件。参考：Anna Atkins · Porphyra laciniata, c. 1853, Met Museum。</p>
   </footer>
 </div>
 
