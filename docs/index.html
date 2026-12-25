@@ -162,26 +162,29 @@
   <!-- connect (LangChain style) -->
   <section id="connect" class="connect">
     <h2 class="sec-title" style="justify-content:center;">连接 zentao-pro9-mcp MCP 服务器</h2>
-    <p class="sec-desc">把 zentao-pro9-mcp 接入你的 Agent，让它直接查询、创建、解决、关闭禅道里的 Bug 与任务。复制下面的配置，粘贴到你的 Agent 客户端即可。</p>
+    <p class="sec-desc">复制下面的描述，粘贴给你的 Agent（Claude Code / Cursor / opencode / Cline …），它会自动检测客户端并帮你配置好连接。</p>
     <div class="connect-card">
       <div class="connect-head">
-        <b>MCP 服务器配置</b>
+        <b>给 Agent 的提示词</b>
         <button class="copy-btn" data-target="code-connect">Copy prompt</button>
       </div>
-      <pre id="code-connect">{
-  "mcpServers": {
-    "zentao": {
-      "command": "npx",
-      "args": ["-y", "-p", "zentao-pro9-mcp", "zentao-mcp"],
-      "env": {
-        "ZENTAO_BASE_URL": "https://zentao.example.com/pro",
-        "ZENTAO_ACCOUNT": "你的禅道账号",
-        "ZENTAO_PASSWORD": "你的禅道密码"
-      }
-    }
-  }
-}</pre>
-      <div class="connect-foot">替换 <span class="code">ZENTAO_BASE_URL</span> 为你的禅道地址、<span class="code">ZENTAO_ACCOUNT / ZENTAO_PASSWORD</span> 为你的账号密码。详细安装命令见 <a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">安装文档</a>。</div>
+      <pre id="code-connect">把 zentao-pro9-mcp 这个 MCP 服务器连接到我的编程 Agent，让它可以查询和管理我们私有禅道（ZenTao Pro 9.x）里的 Bug 与任务。
+
+要添加的服务器：
+
+* `zentao`（本地 stdio）：命令 `npx -y -p zentao-pro9-mcp zentao-mcp`，需要设置环境变量 ZENTAO_BASE_URL、ZENTAO_ACCOUNT、ZENTAO_PASSWORD（值我稍后提供，或你问我）。
+
+先判断我正在使用哪个 Agent / 编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、VS Code、opencode、Cline 或其他 MCP 客户端），再按对应的方式配置：
+
+* Claude Code：为该服务器执行 `claude mcp add`（默认项目级；只有我要求全局才用 `--scope user`）。
+* Codex CLI：`codex mcp add`。
+* opencode：`opencode mcp add zentao --global --env ZENTAO_BASE_URL=&lt;禅道地址&gt; --env ZENTAO_ACCOUNT=&lt;禅道账号&gt; --env ZENTAO_PASSWORD=&lt;禅道密码&gt; -- zentao-mcp`。
+* Cursor / VS Code / Cline 等：把下面条目合并进 MCP 设置 JSON：
+  { "mcpServers": { "zentao": { "command": "npx", "args": ["-y", "-p", "zentao-pro9-mcp", "zentao-mcp"], "env": { "ZENTAO_BASE_URL": "&lt;禅道地址&gt;", "ZENTAO_ACCOUNT": "&lt;禅道账号&gt;", "ZENTAO_PASSWORD": "&lt;禅道密码&gt;" } } } }
+* Claude Desktop：在 Settings &gt; MCP servers 里添加该条目。
+
+不要编造其他命令或地址。配置完成后，确认该服务器已列出且可连通，然后向我要禅道的地址和账号密码（如果还没提供）。</pre>
+      <div class="connect-foot">详细安装 / 验证命令见 <a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">安装文档</a>。</div>
     </div>
   </section>
 
