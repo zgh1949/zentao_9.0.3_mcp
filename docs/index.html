@@ -73,23 +73,20 @@
   }
   .tool:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* connect (LangChain style) */
-  .connect { text-align: center; }
-  .connect-card {
-    max-width: 680px; margin: 20px auto 0; background: var(--card);
-    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; text-align: left;
+  /* connect prompt source (hidden) */
+  #copy-source { display: none; }
+
+  /* toast */
+  #toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    background: #1f2328; color: #fff; padding: 12px 22px; border-radius: 10px;
+    font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.22); opacity: 0;
+    pointer-events: none; transition: opacity .25s; z-index: 99;
+    max-width: 82%; text-align: center;
   }
-  .connect-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 18px; border-bottom: 1px solid var(--border); background: #fafbfc;
-  }
-  .connect-head b { font-size: 15px; }
-  .copy-btn {
-    background: var(--accent); color: #fff; border: none; border-radius: 8px;
-    padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
-  }
-  .copy-btn:hover { filter: brightness(1.08); }
-  .copy-btn.ok { background: #1a7f37; }
+  #toast.show { opacity: 1; }
+
+  /* usage */
   pre {
     background: var(--code-bg); color: #c9d1d9; border-radius: 0; padding: 18px;
     overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 0;
@@ -120,7 +117,7 @@
     </div>
     <h1>zentao-<span>pro9</span>-mcp</h1>
     <p class="tagline">把私有部署的<b>老版本禅道（ZenTao Pro 9.x）</b>接入 Agent / AI 客户端 —— 查询、创建、解决、关闭 Bug 与任务，26 个工具，读写全通。</p>
-    <a class="btn btn-primary" href="#connect">连接 MCP 服务器</a>
+    <button class="btn btn-primary" id="connect-btn">连接 MCP 服务器</button>
   </div>
 
   <!-- features -->
@@ -159,16 +156,8 @@
     </div>
   </section>
 
-  <!-- connect (LangChain style) -->
-  <section id="connect" class="connect">
-    <h2 class="sec-title" style="justify-content:center;">连接 zentao-pro9-mcp MCP 服务器</h2>
-    <p class="sec-desc">复制下面的描述，粘贴给你的 Agent（Claude Code / Cursor / opencode / Cline …），它会自动检测客户端并帮你配置好连接。</p>
-    <div class="connect-card">
-      <div class="connect-head">
-        <b>给 Agent 的提示词</b>
-        <button class="copy-btn" data-target="code-connect">Copy prompt</button>
-      </div>
-      <pre id="code-connect">把 zentao-pro9-mcp 这个 MCP 服务器连接到我的编程 Agent，让它可以查询和管理我们私有禅道（ZenTao Pro 9.x）里的 Bug 与任务。
+  <!-- connect prompt (hidden source, copied by the hero button) -->
+  <pre id="copy-source" hidden>把 zentao-pro9-mcp 这个 MCP 服务器连接到我的编程 Agent，让它可以查询和管理我们私有禅道（ZenTao Pro 9.x）里的 Bug 与任务。
 
 要添加的服务器：
 
@@ -184,9 +173,6 @@
 * Claude Desktop：在 Settings &gt; MCP servers 里添加该条目。
 
 不要编造其他命令或地址。配置完成后，确认该服务器已列出且可连通，然后向我要禅道的地址和账号密码（如果还没提供）。</pre>
-      <div class="connect-foot">详细安装 / 验证命令见 <a href="https://github.com/zgh1949/zentao_9.0.3_mcp/blob/main/INSTALL.md">安装文档</a>。</div>
-    </div>
-  </section>
 
   <!-- usage -->
   <section>
@@ -226,31 +212,38 @@
 
 </div>
 
+<div id="toast">已复制到剪贴板，请粘贴给你的 Agent（Claude Code / Cursor / opencode / Cline 等）</div>
+
 <script>
-// 一键复制
-document.querySelectorAll('.copy-btn').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var pre = document.getElementById(btn.getAttribute('data-target'));
-    var text = pre ? pre.textContent.trim() : '';
-    var done = function () {
-      btn.textContent = 'Copied ✓';
-      btn.classList.add('ok');
-      setTimeout(function () { btn.textContent = 'Copy prompt'; btn.classList.remove('ok'); }, 1600);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
-    } else {
-      fallback(text, done);
-    }
-  });
-});
-function fallback(text, done) {
+// 一键复制提示词（Hero「连接 MCP 服务器」按钮）
+var connectBtn = document.getElementById('connect-btn');
+var toast = document.getElementById('toast');
+var copySource = document.getElementById('copy-source');
+var toastTimer = null;
+
+function showToast() {
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+}
+
+function fallbackCopy(text, done) {
   var ta = document.createElement('textarea');
   ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta); ta.select();
   try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta); done();
+  document.body.removeChild(ta);
+  done();
 }
+
+connectBtn.addEventListener('click', function () {
+  var text = copySource.textContent.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showToast).catch(function () { fallbackCopy(text, showToast); });
+  } else {
+    fallbackCopy(text, showToast);
+  }
+});
 </script>
 </body>
 </html>
